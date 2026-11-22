@@ -1,0 +1,27 @@
+UI textures in Media/ui (journal frame, book pages, boss bars, tabs, navbar) are taken from the InstanceJournal addon by Walter Bennet,
+released into the public domain (Unlicense): https://github.com/ (InstanceJournal-master).
+
+Open Sans font by Steve Matteson. See Fonts/LICENSE.txt.
+
+Adventure Round is a static adaptation of Comfortaa by the Comfortaa Project Authors.
+See Fonts/AdventureRound-OFL.txt.
+
+Encounter Journal boss-list art by Blizzard Entertainment, sourced through Wowhead:
+https://wow.zamimg.com/images/wow/journal/
+Encounter texture filenames mapped with https://github.com/wowdev/wow-listfile.
+For the following six NPCs, the thumbnail was cropped from the official model render:
+tenebron: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-27082.jpg
+shadron: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-27421.jpg
+vesperon: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-27039.jpg
+savianaragefire: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-31577.jpg
+baltharusthewarborn: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-31761.jpg
+generalzarithrian: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-32179.jpg
+
+
+Static model images rendered from the Wowhead Model Viewer and authored
+model assets by Blizzard Entertainment. Official Blizzard creature renders
+supplement cases with incomplete geometry or effects:
+https://wow.zamimg.com/modelviewer/live/
+https://render.worldofwarcraft.com/us/npcs/zoom/
+Eye of Eternity backdrop from the Blizzard Encounter Journal:
+https://wow.zamimg.com/images/wow/journal/ui-ej-background-eyeofeternity.png

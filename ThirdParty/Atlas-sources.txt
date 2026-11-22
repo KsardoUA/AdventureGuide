@@ -1,0 +1,16 @@
+Atlas, copyright 2005-2010 Dan Gilbert and contributors, GPL version 2 or later.
+Source used: supplied Atlas archive, AtlasMaps.lua and Images/Maps.
+AdventureGuide includes selected Wrath map artwork and an adapted coordinates
+index. Several Atlas maps have additional cropped views of areas already
+displayed on the corresponding original map.
+
+AtlasLoot Enhanced v5.11.04, Hegarol and contributors, GPL version 2.
+Source used: supplied AtlasLoot archive,
+AtlasLoot_WrathoftheLichKing/wrathofthelichking.lua.
+The supported encounter data is adapted into Data/AtlasLoot.lua. The adapter
+uses local tables indexed by encounter, difficulty and faction for the UI.
+
+Icecrown Citadel world map artwork by Blizzard Entertainment. Eight original
+English and Russian map floors sourced via Wowhead's static map assets:
+https://wow.zamimg.com/images/wow/maps/enus/original/4812-1.jpg
+https://wow.zamimg.com/images/wow/maps/ruru/original/4812-1.jpg

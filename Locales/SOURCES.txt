@@ -1,0 +1,13 @@
+Russian spell names and short effect descriptions
+https://www.wowhead.com/wotlk/ru/spells
+https://www.wowhead.com/wotlk/ru/spell=69055
+
+Spell variants, 3.3.5a (build 12340)
+https://github.com/DreamCoreRev/EonsDBC/blob/AzgathCore/DBFilesClient/dbc/SpellDifficulty.dbc
+
+Encounter summaries and role notes are Russian editorial summaries based on
+the original addon notes and the Russian Wowhead WotLK pages for Icecrown.
+https://www.wowhead.com/wotlk/ru/zone=4812
+
+The client supplies any missing spell-effect text when available. Missing
+descriptions use a localized message. The build does not contact Wowhead in-game.

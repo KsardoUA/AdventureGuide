@@ -1,0 +1,41 @@
+## Interface: 30300
+## Title: Adventure Guide (WotLK)
+## Title-ruRU: Путеводитель (WotLK)
+## Notes: Encounter Journal style guide for raids. /ag to open.
+## Notes-ruRU: Путеводитель по рейдам. Команда /ag открывает окно.
+## Author: you
+## Version: 0.35
+## SavedVariables: AdventureGuideDB
+## SavedVariablesPerCharacter: AdventureGuideWishlist
+
+Data\Core.lua
+Locales\Locale.lua
+Locales\Imported_ruRU.lua
+Locales\ruRU.lua
+Locales\ICC_ruRU.lua
+Locales\ICC_Overview_ruRU.lua
+Data\ICC.lua
+Data\ICC_Loot.lua
+Data\ICC_Info.lua
+Data\ICC_SpellDifficulty.lua
+Data\ICC_Summary.lua
+Data\ICC_Models.lua
+Data\ICC_Overview.lua
+Data\Raids.lua
+Data\Imported.lua
+Data\Ulduar.lua
+Data\RubySanctum.lua
+Data\Naxxramas.lua
+Data\WrathRaidEncounters.lua
+Data\BossArt.lua
+Data\ModelArt.lua
+Data\AtlasLoot.lua
+Data\AtlasMaps.lua
+InstanceMap.lua
+Data\SearchItems_ruRU.lua
+Data\LootItemProfiles.lua
+LootFilter.lua
+Search.lua
+Data\AbilityFlags.lua
+Wishlist.lua
+AdventureGuide.lua
