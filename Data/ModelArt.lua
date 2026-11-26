@@ -141,6 +141,7 @@ local displays = {
     [34799] = 24564,
     [34928] = 29490,
     [35013] = 29524,
+    [35458] = 29814,
     [35119] = 29616,
     [35144] = 29815,
     [35451] = 29837,
@@ -179,6 +180,156 @@ local displays = {
     [39863] = 31952,
 }
 
+-- Burning Crusade creature display IDs (3.3.5).
+displays[15687] = 16540
+displays[15688] = 11343
+displays[15689] = 15363
+displays[15690] = 19274
+displays[15691] = 16958
+displays[16151] = 19640
+displays[16152] = 16040
+displays[16170] = 16051
+displays[16179] = 15938
+displays[16181] = 16054
+displays[16457] = 16198
+displays[16524] = 16621
+displays[16807] = 16628
+displays[16808] = 19799
+displays[16809] = 18031
+displays[17225] = 18062
+displays[17257] = 18527
+displays[17306] = 18236
+displays[17308] = 18237
+displays[17377] = 17153
+displays[17380] = 19372
+displays[17381] = 18369
+displays[17521] = 17053
+displays[17533] = 17067
+displays[17534] = 17068
+displays[17535] = 17069
+displays[17536] = 18812
+displays[17537] = 18407
+displays[17543] = 17076
+displays[17546] = 18261
+displays[17547] = 17187
+displays[17548] = 17079
+displays[17711] = 21435
+displays[17767] = 17444
+displays[17770] = 17228
+displays[17796] = 18638
+displays[17797] = 11268
+displays[17798] = 20235
+displays[17808] = 21069
+displays[17826] = 18570
+displays[17827] = 2289
+displays[17842] = 18526
+displays[17848] = 17386
+displays[17862] = 17387
+displays[17879] = 20513
+displays[17880] = 19066
+displays[17881] = 20510
+displays[17882] = 18194
+displays[17888] = 17886
+displays[17941] = 17728
+displays[17942] = 18224
+displays[17968] = 20939
+displays[17975] = 19045
+displays[17976] = 18929
+displays[17977] = 19438
+displays[17978] = 14416
+displays[17980] = 13109
+displays[17991] = 17729
+displays[18096] = 19135
+displays[18105] = 17528
+displays[18168] = 17550
+displays[18341] = 19338
+displays[18343] = 19332
+displays[18344] = 19780
+displays[18371] = 18916
+displays[18373] = 17715
+displays[18472] = 20599
+displays[18473] = 18636
+displays[18667] = 18058
+displays[18708] = 18839
+displays[18728] = 17887
+displays[18731] = 18821
+displays[18732] = 18535
+displays[18805] = 18239
+displays[18831] = 18649
+displays[18832] = 20194
+displays[18834] = 20195
+displays[18835] = 12472
+displays[18836] = 11585
+displays[19044] = 18698
+displays[19218] = 18816
+displays[19219] = 19162
+displays[19220] = 20033
+displays[19221] = 19166
+displays[19514] = 18945
+displays[19516] = 18951
+displays[19622] = 20023
+displays[19710] = 21191
+displays[20870] = 19882
+displays[20885] = 19888
+displays[20886] = 19977
+displays[20912] = 19943
+displays[20923] = 17725
+displays[21212] = 20748
+displays[21213] = 20739
+displays[21214] = 20662
+displays[21215] = 20514
+displays[21216] = 20162
+displays[21217] = 20216
+displays[21684] = 16293
+displays[21752] = 16270
+displays[21964] = 20672
+displays[21965] = 20670
+displays[21966] = 20671
+displays[22841] = 21357
+displays[22871] = 21254
+displays[22887] = 21174
+displays[22898] = 21145
+displays[22917] = 21135
+displays[22930] = 14173
+displays[22947] = 21252
+displays[22948] = 21443
+displays[22949] = 21416
+displays[22950] = 21417
+displays[22951] = 21419
+displays[22952] = 21418
+displays[23035] = 21492
+displays[23418] = 21483
+displays[23419] = 21485
+displays[23420] = 21484
+displays[23574] = 21630
+displays[23576] = 21631
+displays[23577] = 21632
+displays[23578] = 21633
+displays[23863] = 21899
+displays[24239] = 22332
+displays[24553] = 22541
+displays[24554] = 22539
+displays[24555] = 2007
+displays[24556] = 17457
+displays[24557] = 22540
+displays[24558] = 22542
+displays[24559] = 22598
+displays[24560] = 22596
+displays[24561] = 20986
+displays[24664] = 22906
+displays[24723] = 22642
+displays[24744] = 22731
+displays[24850] = 23345
+displays[24882] = 22711
+displays[24892] = 26628
+displays[25038] = 22838
+displays[25165] = 23177
+displays[25166] = 23334
+displays[25315] = 23200
+displays[25740] = 23344
+displays[25741] = 23404
+displays[25840] = 23428
+
 local art = {}
 for npc, display in pairs(displays) do
     local file = PATH .. display
@@ -192,4 +343,19 @@ function AG.ModelArt.Get(entry)
     local npc = entry.npc
     if not npc and entry.key == "tribunal-of-ages" then npc = 28070 end
     return art[npc]
+end
+
+
+-- Jaraxxus' summoner has a separate model choice in the Trial of the Crusader.
+for _, raid in ipairs(AG.raids) do
+    if raid.key == "TOC" then
+        for _, boss in ipairs(raid.bosses) do
+            if boss.npc == 34780 then
+                boss.modelPortraits = {
+                    { npc = boss.npc, name = boss.name, nameRU = boss.nameRU },
+                    { npc = 35458, name = "Wilfred Fizzlebang", nameRU = "Вилфред Непопамс" },
+                }
+            end
+        end
+    end
 end

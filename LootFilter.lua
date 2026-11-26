@@ -115,6 +115,21 @@ local function SpecMatches(data, class, choices, spec)
     return false
 end
 
+-- WoW 3.3.5 InventoryType values, normalized to the journal's slot menu.
+local slots = {
+    [1] = "HEAD", [2] = "NECK", [3] = "SHOULDER", [5] = "CHEST",
+    [6] = "WAIST", [7] = "LEGS", [8] = "FEET", [9] = "WRIST", [10] = "HAND",
+    [11] = "FINGER", [12] = "TRINKET", [13] = "WEAPON", [14] = "SHIELD",
+    [15] = "RANGED", [16] = "CLOAK", [17] = "2HWEAPON", [20] = "CHEST",
+    [21] = "WEAPONMAINHAND", [22] = "WEAPONOFFHAND", [23] = "HOLDABLE",
+    [25] = "RANGED", [26] = "RANGED", [28] = "RELIC",
+}
+function filter.EquipmentSlot(itemID)
+    local profile = AG.lootItemProfiles[itemID]
+    local slot = profile and slots[profile[3]]
+    return slot and ("INVTYPE_" .. slot)
+end
+
 function filter.Matches(entry, class, spec)
     if not class then return true end
     if entry[4] and not string.find("," .. entry[4] .. ",", "," .. class .. ",", 1, true) then

@@ -25,3 +25,192 @@ https://wow.zamimg.com/modelviewer/live/
 https://render.worldofwarcraft.com/us/npcs/zoom/
 Eye of Eternity backdrop from the Blizzard Encounter Journal:
 https://wow.zamimg.com/images/wow/journal/ui-ej-background-eyeofeternity.png
+
+Karazhan portraits cropped from original Blizzard creature renders:
+Netherspite: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-15363.jpg
+Nightbane: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18062.jpg
+Halazzi: Blizzard Encounter Journal art supplied by the addon author.
+
+Burning Crusade dungeon cards use adapted location artwork and screenshots:
+RAM: https://images.ezg.com/web/image/2026/03/202603141052327985.webp
+BLF: https://static.wikia.nocookie.net/wowpedia/images/1/13/Into-The-Furnace.jpg
+SHH: https://static.icy-veins.com/images/tbc/og-images/the-shattered-halls.jpg
+SLP: https://static.wikia.nocookie.net/wowpedia/images/7/76/Slave_Pens.jpg
+UBG: https://static.icy-veins.com/images/tbc/og-images/the-underbog.jpg
+STV: https://static.icy-veins.com/images/tbc/og-images/the-steamvault.jpg
+MAT: https://static.wikia.nocookie.net/wowpedia/images/8/86/Mana_Tomb.jpg
+AUC: https://static.wikia.nocookie.net/wowpedia/images/a/a6/Auchenai_Crypts.jpg
+SEH: https://static.wikia.nocookie.net/wowpedia/images/0/09/Sethekk_Halls.jpg
+SLA: https://static.wikia.nocookie.net/wowpedia/images/1/14/Shadow_Labyrinth.jpg
+OHB: https://static.wikia.nocookie.net/wowpedia/images/4/48/Old_Hillsbrad_-_Thoradin%27s_Wall.jpg
+BMR: https://static.wikia.nocookie.net/wowpedia/images/f/f7/Black_Morass_from_ground.jpg
+MEC: https://wow.zamimg.com/uploads/screenshots/normal/69885-die-mechanar.jpg
+BOT: https://static.wikia.nocookie.net/wowpedia/images/3/37/The_Botanica.jpg
+ARC: https://static.wikia.nocookie.net/wowpedia/images/3/3c/Arcatraz.jpg
+MGT: https://quissy.tv/wp-content/uploads/2025/12/Magisters-Terrace_loading_screen.webp
+
+Nine original fantasy backdrops for the Burning Crusade raid Models tab.
+
+Burning Crusade static model artwork: original Blizzard creature renders.
+Creature display mapping: https://github.com/azerothcore/azerothcore-wotlk/blob/master/data/sql/base/db_world/creature_template_model.sql
+2007: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-2007.jpg
+2289: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-2289.jpg
+11268: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-11268.jpg
+11343: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-11343.jpg
+11585: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-11585.jpg
+12472: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-12472.jpg
+13109: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-13109.jpg
+14173: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-14173.jpg
+14416: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-14416.jpg
+15363: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-15363.jpg
+15938: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-15938.jpg
+16040: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-16040.jpg
+16051: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-16051.jpg
+16054: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-16054.jpg
+16198: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-16198.jpg
+16270: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-16270.jpg
+16293: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-16293.jpg
+16540: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-16540.jpg
+16621: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-16621.jpg
+16628: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-16628.jpg
+16958: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-16958.jpg
+17053: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-17053.jpg
+17067: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-17067.jpg
+17068: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-17068.jpg
+17069: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-17069.jpg
+17076: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-17076.jpg
+17079: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-17079.jpg
+17153: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-17153.jpg
+17187: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-17187.jpg
+17228: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-17228.jpg
+17386: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-17386.jpg
+17387: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-17387.jpg
+17444: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-17444.jpg
+17457: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-17457.jpg
+17528: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-17528.jpg
+17550: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-17550.jpg
+17715: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-17715.jpg
+17725: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-17725.jpg
+17728: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-17728.jpg
+17729: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-17729.jpg
+17886: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-17886.jpg
+17887: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-17887.jpg
+18031: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18031.jpg
+18058: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18058.jpg
+18062: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18062.jpg
+18194: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18194.jpg
+18224: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18224.jpg
+18236: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18236.jpg
+18237: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18237.jpg
+18239: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18239.jpg
+18261: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18261.jpg
+18369: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18369.jpg
+18407: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18407.jpg
+18526: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18526.jpg
+18527: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18527.jpg
+18535: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18535.jpg
+18570: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18570.jpg
+18636: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18636.jpg
+18638: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18638.jpg
+18649: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18649.jpg
+18698: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18698.jpg
+18812: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18812.jpg
+18816: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18816.jpg
+18821: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18821.jpg
+18839: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18839.jpg
+18916: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18916.jpg
+18929: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18929.jpg
+18945: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18945.jpg
+18951: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-18951.jpg
+19045: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-19045.jpg
+19066: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-19066.jpg
+19135: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-19135.jpg
+19162: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-19162.jpg
+19166: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-19166.jpg
+19274: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-19274.jpg
+19332: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-19332.jpg
+19338: https://wow.zamimg.com/uploads/screenshots/normal/33360.jpg
+19372: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-19372.jpg
+19438: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-19438.jpg
+19640: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-19640.jpg
+19780: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-19780.jpg
+19799: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-19799.jpg
+19882: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-19882.jpg
+19888: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-19888.jpg
+19943: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-19943.jpg
+19977: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-19977.jpg
+20023: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-20023.jpg
+20033: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-20033.jpg
+20162: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-20162.jpg
+20194: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-20194.jpg
+20195: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-20195.jpg
+20216: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-20216.jpg
+20235: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-20235.jpg
+20510: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-20510.jpg
+20513: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-20513.jpg
+20514: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-20514.jpg
+20599: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-20599.jpg
+20662: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-20662.jpg
+20670: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-20670.jpg
+20671: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-20671.jpg
+20672: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-20672.jpg
+20739: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-20739.jpg
+20748: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-20748.jpg
+20939: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-20939.jpg
+20986: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-20986.jpg
+21069: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-21069.jpg
+21135: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-21135.jpg
+21145: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-21145.jpg
+21174: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-21174.jpg
+21191: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-21191.jpg
+21252: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-21252.jpg
+21254: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-21254.jpg
+21357: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-21357.jpg
+21416: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-21416.jpg
+21417: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-21417.jpg
+21418: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-21418.jpg
+21419: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-21419.jpg
+21435: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-21435.jpg
+21443: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-21443.jpg
+21483: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-21483.jpg
+21484: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-21484.jpg
+21485: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-21485.jpg
+21492: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-21492.jpg
+21630: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-21630.jpg
+21631: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-21631.jpg
+21632: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-21632.jpg
+21633: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-21633.jpg
+21899: https://vignette2.wikia.nocookie.net/wowwiki/images/0/04/Zuljin_za.JPG/revision/latest?cb=20090223153846
+22332: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-22332.jpg
+22539: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-22539.jpg
+22540: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-22540.jpg
+22541: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-22541.jpg
+22542: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-22542.jpg
+22596: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-22596.jpg
+22598: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-22598.jpg
+22642: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-22642.jpg
+22711: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-22711.jpg
+22731: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-22731.jpg
+22838: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-22838.jpg
+22906: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-22906.jpg
+23177: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-23177.jpg
+23200: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-23200.jpg
+23334: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-23334.jpg
+23344: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-23344.jpg
+23345: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-23345.jpg
+23404: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-23404.jpg
+23428: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-23428.jpg
+26628: https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-26628.jpg
+
+Refreshed Wrath boss images and Wilfred Fizzlebang: Blizzard creature renders.
+https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-29524.jpg
+https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-29615.jpg
+https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-29814.jpg
+https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-30858.jpg
+https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-30857.jpg
+https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-30856.jpg
+https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-30721.jpg
+
+Burning Crusade world boss scene: original generated fantasy landscape. Kazzak thumbnail cropped from author-supplied screenshot; Doomwalker from the existing Blizzard creature render.
+
+Burning Crusade dungeon boss-list cutouts adapted from the existing static creature model renders.

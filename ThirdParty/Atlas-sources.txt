@@ -2,7 +2,9 @@ Atlas, copyright 2005-2010 Dan Gilbert and contributors, GPL version 2 or later.
 Source used: supplied Atlas archive, AtlasMaps.lua and Images/Maps.
 AdventureGuide includes selected Wrath map artwork and an adapted coordinates
 index. Several Atlas maps have additional cropped views of areas already
-displayed on the corresponding original map.
+displayed on the corresponding original map. Burning Crusade maps use 28
+additional original Atlas plates with an AdventureGuide boss waypoint index.
+The two outdoor boss views use the installed client’s world map textures.
 
 AtlasLoot Enhanced v5.11.04, Hegarol and contributors, GPL version 2.
 Source used: supplied AtlasLoot archive,

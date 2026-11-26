@@ -361,7 +361,9 @@ local function NewRow()
     end)
     r:SetScript("OnLeave", function() GameTooltip:Hide(); if ShoppingTooltip1 then ShoppingTooltip1:Hide() end end)
     r:SetScript("OnClick", function(self)
-        if self.spellID and IsShiftKeyDown() then InsertSpellLink(self.spellID)
+        if IsShiftKeyDown() and self.journalLink and not IsControlKeyDown() then
+            AG.ChatLinks.Insert(self.journalLink, self.journalLabel)
+        elseif self.spellID and IsShiftKeyDown() then InsertSpellLink(self.spellID)
         elseif self.onClick then self.onClick(self)
         elseif self.itemLink and HandleModifiedItemClick then HandleModifiedItemClick(self.itemLink) end
     end)
@@ -478,7 +480,11 @@ local function GetSMF(r)
     sm:SetScript("OnHyperlinkClick", function(self, link)
         local spellID = link and tonumber(link:match("^spell:(%d+)"))
         if spellID and IsShiftKeyDown() then
-            InsertSpellLink(spellID)
+            local token, label
+            if state.boss and not IsControlKeyDown() then
+                token, label = AG.ChatLinks.ForSpell(state.raid, state.boss, state.diff, spellID, EnemyFaction())
+            end
+            if token then AG.ChatLinks.Insert(token, label) else InsertSpellLink(spellID) end
         else
             ShowSpellTooltip(self, link)
         end
@@ -507,6 +513,7 @@ local function AddRow(kind, o)
     local st = CurStyle()
     r.itemID, r.spellID, r.spell2, r.itemLink, r.onClick = nil, nil, nil, nil, nil
     r.itemDetails = nil
+    r.journalLink, r.journalLabel = nil, nil
     if r.star then r.star:Hide() end
     if r.badges then
         for _, badge in ipairs(r.badges) do badge:Hide() end
@@ -763,6 +770,8 @@ local function AddRow(kind, o)
         r.title:SetPoint("LEFT", r, "TOPLEFT", 51, -headerHeight / 2)
         r.title:SetTextColor(unpack(CREAM))
         r.spellID, r.spell2 = spellID, secondID
+        r.journalLink = AG.ChatLinks.Token(state.raid, o.boss, state.diff, o.group, o.path)
+        r.journalLabel = title
         if canExpand then
             r.onClick = function()
                 state.abilOpen[o.key] = (not state.abilOpen[o.key]) or nil
@@ -822,7 +831,9 @@ local function RenderLoot()
         local ok = AG.LootFilter.Matches(entry, state.class, state.spec)
         if ok and state.slot then
             local equipLoc = select(9, GetItemInfo(entry[1]))
-            if not equipLoc or equipLoc == "" then equipLoc = entry[2] end
+            if not equipLoc or equipLoc == "" then
+                equipLoc = AG.LootFilter.EquipmentSlot(entry[1]) or entry[2]
+            end
             ok = (SLOT_ALIAS[equipLoc] or equipLoc) == state.slot
         end
         if ok or entry[1] == right.wishItem then
@@ -851,13 +862,14 @@ local function GroupLabel(boss, g)
     return T(n)
 end
 
-local function AddAbilityTree(boss, list, prefix, depth)
+local function AddAbilityTree(boss, list, prefix, depth, group, parentPath)
     for i, a in ipairs(list) do
         if (not a.f) or a.f == EnemyFaction() then      -- a.f: shown only against this enemy faction
             local key = prefix .. ":" .. i
             local open = state.abilOpen[key]
-            AddRow("abil", { a = a, open = open, key = key, depth = depth, boss = boss })
-            if open and a.c then AddAbilityTree(boss, a.c, key, depth + 1) end
+            local path = parentPath .. ":" .. i
+            AddRow("abil", { a = a, open = open, key = key, depth = depth, boss = boss, group = group, path = path })
+            if open and a.c then AddAbilityTree(boss, a.c, key, depth + 1, group, path) end
         end
     end
 end
@@ -889,7 +901,7 @@ local function RenderAbilities()
                     local note = FactionText(boss, g.note)
                     AddRow("text", { text = (L.ICCNotes and L.ICCNotes[note]) or T(note), indent = true })
                 end
-                AddAbilityTree(boss, g.a or {}, gkey, 0)
+                AddAbilityTree(boss, g.a or {}, gkey, 0, gi, "")
             end
         end
     end
@@ -970,15 +982,21 @@ function AG:RenderModel()
         button:SetPoint("TOPLEFT", holder, "TOPLEFT", 8 + math.floor((index - 1) / 7) * 51,
             -8 - ((index - 1) % 7) * 43)
         local art = AG.ModelArt.Get(entry)
-        button.image:SetTexture(art and art.portrait)
-        if art then button.image:Show() else button.image:Hide() end
+        local portrait = entry.mapPortrait or (art and art.portrait)
+        button.image:SetTexture(portrait)
+        if portrait then button.image:Show() else button.image:Hide() end
         local tint = index == state.modelIndex and 1 or 0.72
         button.ring:SetVertexColor(tint, tint, tint)
         button:Show()
     end
     local selected = entries[state.modelIndex]
     local media = "Interface\\AddOns\\AdventureGuide\\Media\\models\\"
-    holder.scene:SetTexture(state.raid.kind == "DUNGEONS" and state.raid.bg or (media .. state.raid.key .. ".tga"))
+    local raid = state.raid
+    local scene = raid.modelBackground
+    if not scene and raid.expansion ~= "TBC" then
+        scene = raid.kind == "DUNGEONS" and raid.bg or (media .. raid.key .. ".tga")
+    end
+    if scene then holder.scene:SetTexture(scene) else holder.scene:SetTexture(0.16, 0.14, 0.10, 1) end
     local art = AG.ModelArt.Get(selected)
     holder.image:ClearAllPoints()
     local inset = #entries > 7 and 108 or 62
@@ -1021,7 +1039,7 @@ function AG:UpdateTabs()
 end
 
 local ROLE_LABEL = { TANK = T("Tank"), MELEE = T("Melee"), RANGED = T("Ranged"),
-    HEALER = T("Healer"), RAID = T("Raid-wide takeaways"), DPS = T("Damage dealers"),
+    HEALER = T("Healer"), RAID = T("Raid-wide takeaways"), PARTY = T("For the group"), DPS = T("Damage dealers"),
     LEADER = T("Raid leader"), DEMOLISHER = T("Demolishers"), SIEGE = T("Siege engines"),
     CHOPPER = T("Choppers"), ARENA = T("Arena team"), GAUNTLET = T("Gauntlet team") }
 local ROLE_FLAG = { TANK = "flag-tank", HEALER = "flag-heal", MELEE = "flag-dps", RANGED = "flag-dps",
@@ -1201,6 +1219,7 @@ local function InitExpDrop(self)
         info.checked = (state.expansion == e.key)
         info.func = function(_, k)
             state.expansion = k
+            home.scroll:SetVerticalScroll(0)
             AG:Update()
         end
         UIDropDownMenu_AddButton(info)
@@ -1283,7 +1302,14 @@ BuildBossList = function()
             b.text = b:CreateFontString(nil, "ARTWORK", "GameFontNormal")
             JournalFont(b.text, 14, true)
             b.text:SetJustifyH("LEFT")
-            b:SetScript("OnClick", function(self) SelectBoss(self.boss) end)
+            b:SetScript("OnClick", function(self)
+                local boss = self.boss
+                if IsShiftKeyDown() and not boss.isLootOnly then
+                    AG.ChatLinks.Insert(AG.ChatLinks.Token(state.raid, boss, state.diff), Name(boss))
+                else
+                    SelectBoss(boss)
+                end
+            end)
             b:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight")
             bossButtons[i] = b
         end
@@ -1324,7 +1350,7 @@ BuildBossList = function()
         else
             b.pic:Hide(); b.icon:Hide(); b.ring:Hide()
         end
-        local textX = raid.hasBossArt and 118 or ((boss.isTrash or boss.recipeIconItem) and 78 or 14)
+        local textX = (raid.hasBossArt and (raid.expansion ~= "TBC" or pic)) and 118 or ((boss.isTrash or boss.recipeIconItem) and 78 or 14)
         b.text:SetPoint("LEFT", b, "LEFT", textX, 0)
         SetWrappedTitle(b.text, Name(boss), bw - textX - 10)
         if boss == state.boss then b.sel:Show() else b.sel:Hide() end
@@ -1340,6 +1366,7 @@ end
 function AG:SelectRaid(raid)
     right.wishItem = nil
     state.raid = raid
+    state.expansion = raid.expansion or state.expansion
     state.tab = raid.kind or "RAIDS"
     state.boss = nil
     local savedDifficulty = raid.kind == "DUNGEONS" and DB().dungeonDiff or DB().diff
@@ -1390,6 +1417,15 @@ end
 
 local function BuildHome()
     for _, c in ipairs(homeCards) do c:Hide() end
+    home.about:Hide()
+    home.scroll:Show()
+    if state.tab == "ABOUT" then
+        AG.Wishlist.Hide()
+        home.expDrop:Hide()
+        home.scroll:Hide()
+        home.about:Show()
+        return
+    end
     if state.tab == "WISHLIST" then
         home.expDrop:Hide()
         AG.Wishlist.Render(home.frame, OpenSearchResult, BuildHome, RequestItem, DiffText)
@@ -1529,7 +1565,7 @@ end
 ------------------------------------------------------------------------
 function AG:RenderOverview()
     local ov, raid = right.overview, state.raid
-    ov.img:SetTexture(raid.bg or ICON_UNKNOWN)
+    if raid.bg then ov.img:SetTexture(raid.bg) else ov.img:SetTexture(0.05, 0.10, 0.12, 0.9) end
     SetWrappedTitle(ov.title, Name(raid), JR.rightW - 44)
     ov.hint:SetText((L.code == "ruRU" and raid.loreRU) or T(raid.lore) or "")
     if AG.maps[raid.key] then ov.mapButton:Show() else ov.mapButton:Hide() end
@@ -1571,8 +1607,20 @@ function AG:Update()
     right.modelHolder:Hide(); right.bossTitle:Hide()
 
     if not state.raid then
-        home.title:SetText(state.tab == "WISHLIST" and T("Wishlist") or state.tab == "RAIDS" and T("Raids") or T("Dungeons"))
+        local titles = { ABOUT = "About the addon", WISHLIST = "Wishlist", RAIDS = "Raids", DUNGEONS = "Dungeons" }
+        home.title:SetText(T(titles[state.tab]))
         home.root:Show()
+        local burningCrusade = state.expansion == "TBC" and (state.tab == "RAIDS" or state.tab == "DUNGEONS")
+        home.bg:SetTexture(UI .. (burningCrusade and "bg-raids-burning-crusade.tga" or "bg-raids-ice"))
+        if burningCrusade then
+            home.bg:SetVertexColor(1, 1, 1)
+            home.frost:SetGradientAlpha("VERTICAL", 0.24, 0.34, 0.07, 0, 0.61, 0.76, 0.29, 0.62)
+            home.divider:SetGradientAlpha("VERTICAL", 0.28, 0.35, 0.07, 0.10, 0.78, 0.79, 0.33, 0.72)
+        else
+            home.bg:SetVertexColor(0.81, 0.89, 1)
+            home.frost:SetGradientAlpha("VERTICAL", 0.17, 0.39, 0.58, 0, 0.53, 0.83, 0.98, 0.63)
+            home.divider:SetGradientAlpha("VERTICAL", 0.085, 0.30, 0.40, 0.08, 0.34, 0.62, 0.69, 0.64)
+        end
         for _, e in ipairs(AG.expansions) do
             if e.key == state.expansion then UIDropDownMenu_SetText(home.expDrop, Name(e)) end
         end
@@ -1868,7 +1916,10 @@ local function CreateMain()
     f.crumbRaid = MakeCrumb(f, false, true); f.crumbRaid:SetPoint("LEFT", f.crumbHome, "RIGHT", -14, 0)
     f.crumbBoss = MakeCrumb(f, false, true); f.crumbBoss:SetPoint("LEFT", f.crumbRaid, "RIGHT", -2, 0)
     f.crumbHome:SetScript("OnClick", function()
-        if state.tab == "WISHLIST" then state.tab = "RAIDS"; home.scroll:SetVerticalScroll(0) end
+        if state.tab == "WISHLIST" or state.tab == "ABOUT" then
+            state.tab = "RAIDS"
+            home.scroll:SetVerticalScroll(0)
+        end
         state.raid, state.boss = nil, nil
         AG:Update()
     end)
@@ -1913,6 +1964,7 @@ local function CreateMain()
     MakeBottomTab("RAIDS", T("Raids"))
     MakeBottomTab("DUNGEONS", T("Dungeons"))
     MakeBottomTab("WISHLIST", T("Wishlist"))
+    MakeBottomTab("ABOUT", T("About the addon"))
 
     -- HOME view
     home.root = CreateFrame("Frame", nil, f)
@@ -1927,7 +1979,7 @@ local function CreateMain()
     frost:SetPoint("TOPLEFT", home.root, "TOPLEFT", 3, -35)
     frost:SetPoint("TOPRIGHT", home.root, "TOPRIGHT", -3, -35)
     frost:SetHeight(11)
-    frost:SetGradientAlpha("VERTICAL", 0.17, 0.39, 0.58, 0, 0.53, 0.83, 0.98, 0.63)
+    home.frost = frost
     local hTitle = home.root:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
     hTitle:SetPoint("TOPLEFT", home.root, "TOPLEFT", 10, -7)
     JournalFont(hTitle, 17, true, true); hTitle:SetTextColor(unpack(GOLD))
@@ -1937,7 +1989,36 @@ local function CreateMain()
     divider:SetPoint("TOPLEFT", home.root, "TOPLEFT", 3, -37)
     divider:SetPoint("TOPRIGHT", home.root, "TOPRIGHT", -3, -37)
     divider:SetHeight(5)
-    divider:SetGradientAlpha("VERTICAL", 0.085, 0.30, 0.40, 0.08, 0.34, 0.62, 0.69, 0.64)
+    home.divider = divider
+
+    local about = CreateFrame("Frame", nil, home.root)
+    home.about = about
+    about:SetAllPoints(home.root)
+    about:Hide()
+    local version = about:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+    version:SetPoint("TOP", about, "TOP", 0, -96)
+    JournalFont(version, 18, true, true)
+    version:SetText(T("Version %s"):format(GetAddOnMetadata("AdventureGuide", "Version") or ""))
+    local author = about:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+    author:SetPoint("TOP", version, "BOTTOM", 0, -12)
+    JournalFont(author, 15, true)
+    author:SetText("Ksardo - Tarren Mill")
+    local repository = CreateFrame("EditBox", nil, about, "InputBoxTemplate")
+    repository:SetWidth(325); repository:SetHeight(25)
+    repository:SetPoint("TOP", author, "BOTTOM", 0, -22)
+    repository:SetAutoFocus(false)
+    local url = "https://github.com/KsardoUA/AdventureGuide"
+    repository:SetText(url)
+    repository:SetScript("OnMouseUp", function(self)
+        self:SetFocus()
+        self:HighlightText()
+    end)
+    repository:SetScript("OnTextChanged", function(self)
+        if self:GetText() ~= url then self:SetText(url); self:HighlightText() end
+    end)
+    repository:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+    repository:SetScript("OnHide", function(self) self:ClearFocus() end)
+
     home.expDrop = MakeDrop("AdventureGuideExpDrop", home.root, 200)
     home.expDrop:SetPoint("TOPRIGHT", home.root, "TOPRIGHT", 10, 6)
     UIDropDownMenu_Initialize(home.expDrop, InitExpDrop)
@@ -2241,6 +2322,12 @@ ev:SetScript("OnEvent", function()
     local _, class = UnitClass("player")
     state.class, state.spec = AG.LootFilter.classes[class] and class, nil
     AG:CreateMinimapButton()
+    AG.ChatLinks.Install(function(entry)
+        if AG.InstanceMap:IsOpen() then AG.InstanceMap:Close() end
+        if not f then CreateMain() end
+        f:Show()
+        OpenSearchResult(entry)
+    end, EnemyFaction)
 end)
 
 function AG:Toggle()

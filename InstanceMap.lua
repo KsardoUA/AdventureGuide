@@ -20,6 +20,7 @@ local function BossForPin(instance, key)
 end
 
 local function PortraitForBoss(boss, enemyFaction)
+    if boss.mapPortrait then return boss.mapPortrait end
     for _, member in ipairs(boss.modelPortraits or {}) do
         if not member.faction or member.faction == enemyFaction then
             local art = AG.ModelArt.Get(member)
@@ -53,18 +54,51 @@ local function MakePin(frame)
     return pin
 end
 
+local function RenderMapTexture(frame, area, file, width, height)
+    local worldMap = area.worldMap
+    if not worldMap then
+        for _, tile in ipairs(frame.worldTiles) do tile:Hide() end
+        frame.texture:SetTexture(MEDIA .. "maps\\" .. file)
+        frame.texture:Show()
+        return
+    end
+    frame.texture:Hide()
+    -- The 3.3.5 world map uses twelve 256 px textures on a 1002 × 668 canvas.
+    for index = 1, 12 do
+        local column, row = (index - 1) % 4, math.floor((index - 1) / 4)
+        local x, y = column * 256, row * 256
+        local w, h = math.min(256, 1002 - x), math.min(256, 668 - y)
+        local tile = frame.worldTiles[index]
+        if not tile then
+            tile = frame.canvas:CreateTexture(nil, "ARTWORK")
+            frame.worldTiles[index] = tile
+        end
+        tile:ClearAllPoints()
+        tile:SetPoint("TOPLEFT", frame.canvas, "TOPLEFT", x * width / 1002, -y * height / 668)
+        tile:SetWidth(w * width / 1002)
+        tile:SetHeight(h * height / 668)
+        tile:SetTexCoord(0, w / 256, 0, h / 256)
+        tile:SetTexture("Interface\\WorldMap\\" .. worldMap .. "\\" .. worldMap .. index)
+        tile:Show()
+    end
+end
+
 function Map:Render()
     local frame, instance = self.frame, self.instance
     local area = AG.maps[instance.key][self.areas[instance.key]]
     local areaName = (L.code == "ruRU" and area.nameRU) or area.name or Name(instance)
     frame.floorName:SetText(areaName)
-    frame.trail:SetText(T("Wrath of the Lich King") .. "   /   " .. Name(instance))
+    local expansionName = T("Wrath of the Lich King")
+    for _, expansion in ipairs(AG.expansions) do
+        if expansion.key == instance.expansion then expansionName = Name(expansion); break end
+    end
+    frame.trail:SetText(expansionName .. "   /   " .. Name(instance))
     local file = (L.code == "ruRU" and area.fileRU) or area.file
-    frame.texture:SetTexture(MEDIA .. "maps\\" .. file)
     local width = math.min(frame:GetWidth() - 18, (frame:GetHeight() - 78) * area.ratio)
     local height = width / area.ratio
     frame.canvas:SetWidth(width)
     frame.canvas:SetHeight(height)
+    RenderMapTexture(frame, area, file, width, height)
     local pinSize = math.max(15, math.min(29, width * 0.053, height * 0.053))
 
     for _, pin in ipairs(frame.pins) do pin:Hide() end
@@ -73,6 +107,7 @@ function Map:Render()
         local boss = BossForPin(instance, point[1])
         if boss and self.bossVisible(boss) then
             local art = PortraitForBoss(boss, self.enemyFaction)
+            if not art and instance.expansion == "TBC" then art = MEDIA .. "ui\\map-boss-pin.tga" end
             if art then
                 visible = visible + 1
                 local pin = frame.pins[visible]
@@ -154,6 +189,7 @@ local function MakeFrame()
     frame.canvas:SetPoint("CENTER", content, "CENTER")
     frame.texture = frame.canvas:CreateTexture(nil, "ARTWORK")
     frame.texture:SetAllPoints(frame.canvas)
+    frame.worldTiles = {}
     frame.pins = {}
 
     local areaButton = CreateFrame("Button", nil, frame)

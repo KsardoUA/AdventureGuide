@@ -3,8 +3,8 @@
 ## Title-ruRU: Путеводитель (WotLK)
 ## Notes: Encounter Journal style guide for raids. /ag to open.
 ## Notes-ruRU: Путеводитель по рейдам. Команда /ag открывает окно.
-## Author: you
-## Version: 0.35
+## Author: Ksardo - Tarren Mill
+## Version: 0.44
 ## SavedVariables: AdventureGuideDB
 ## SavedVariablesPerCharacter: AdventureGuideWishlist
 
@@ -37,5 +37,17 @@ Data\LootItemProfiles.lua
 LootFilter.lua
 Search.lua
 Data\AbilityFlags.lua
+Data\BurningCrusade.lua
+Data\BurningCrusadeRaids.lua
+Data\BurningCrusadeDungeons.lua
+Data\BurningCrusadeExtraLoot.lua
+Data\BurningCrusadeLootProfiles.lua
+Data\DungeonLore.lua
+Data\BurningCrusadeRaidLore.lua
+Data\WrathDungeonTips.lua
+Data\BurningCrusadeArt.lua
+Data\BurningCrusadeModels.lua
+Data\BurningCrusadeMaps.lua
 Wishlist.lua
+ChatLinks.lua
 AdventureGuide.lua

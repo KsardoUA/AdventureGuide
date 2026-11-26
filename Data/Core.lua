@@ -3,6 +3,7 @@ AdventureGuide = AdventureGuide or {}
 local AG = AdventureGuide
 
 AG.expansions = {
+    { key = "TBC", name = "The Burning Crusade", nameRU = "Пылающий легион" },
     { key = "WOTLK", name = "Wrath of the Lich King", nameRU = "Гнев Короля Лича" },
 }
 AG.raids = AG.raids or {}

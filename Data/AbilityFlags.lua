@@ -638,6 +638,7 @@ local function EncounterRules(raid, boss)
 end
 
 function F.HeroicOnly(raid, boss, ability)
+    if ability.heroicOnly then return true end
     if boss.onlyDifficulty and boss.onlyDifficulty:sub(-1) == "H" and ability[3] then return true end
     local group = EncounterRules(raid, boss)
     local flags = group and group[ability[3] or ability[1]]
@@ -677,7 +678,8 @@ function F.Get(raid, boss, mode, ability)
     end
     flags = flags or ""
     return mode:sub(-1) == "H" and F.HeroicOnly(raid, boss, ability),
-        flags:find("T", 1, true) ~= nil, flags:find("H", 1, true) ~= nil
+        ability.role == "TANK" or flags:find("T", 1, true) ~= nil,
+        ability.role == "HEALER" or flags:find("H", 1, true) ~= nil
 end
 
 -- Some imported dungeon lists are shared by both modes. Filter them once for
