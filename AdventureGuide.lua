@@ -9,8 +9,10 @@ local DIFFS = {
     { key = "5H", text = T("5 Heroic") },
     { key = "10N", text = T("10 Normal") },
     { key = "10H", text = T("10 Heroic") },
+    { key = "20N", text = T("20 Normal") },
     { key = "25N", text = T("25 Normal") },
     { key = "25H", text = T("25 Heroic") },
+    { key = "40N", text = T("40 Normal") },
 }
 local function DiffText(key)
     for _, d in ipairs(DIFFS) do if d.key == key then return d.text end end
@@ -1350,7 +1352,7 @@ BuildBossList = function()
         else
             b.pic:Hide(); b.icon:Hide(); b.ring:Hide()
         end
-        local textX = (raid.hasBossArt and (raid.expansion ~= "TBC" or pic)) and 118 or ((boss.isTrash or boss.recipeIconItem) and 78 or 14)
+        local textX = (raid.hasBossArt and (raid.expansion == "WOTLK" or pic)) and 118 or ((boss.isTrash or boss.recipeIconItem) and 78 or 14)
         b.text:SetPoint("LEFT", b, "LEFT", textX, 0)
         SetWrappedTitle(b.text, Name(boss), bw - textX - 10)
         if boss == state.boss then b.sel:Show() else b.sel:Hide() end
@@ -1611,8 +1613,13 @@ function AG:Update()
         home.title:SetText(T(titles[state.tab]))
         home.root:Show()
         local burningCrusade = state.expansion == "TBC" and (state.tab == "RAIDS" or state.tab == "DUNGEONS")
-        home.bg:SetTexture(UI .. (burningCrusade and "bg-raids-burning-crusade.tga" or "bg-raids-ice"))
-        if burningCrusade then
+        local classic = state.expansion == "CLASSIC" and (state.tab == "RAIDS" or state.tab == "DUNGEONS")
+        home.bg:SetTexture(UI .. (classic and "bg-raids-classic.tga" or burningCrusade and "bg-raids-burning-crusade.tga" or "bg-raids-ice"))
+        if classic then
+            home.bg:SetVertexColor(1, 1, 1)
+            home.frost:SetGradientAlpha("VERTICAL", 0.22, 0.09, 0.025, 0, 0.58, 0.24, 0.06, 0.55)
+            home.divider:SetGradientAlpha("VERTICAL", 0.25, 0.12, 0.02, 0.12, 0.76, 0.42, 0.15, 0.65)
+        elseif burningCrusade then
             home.bg:SetVertexColor(1, 1, 1)
             home.frost:SetGradientAlpha("VERTICAL", 0.24, 0.34, 0.07, 0, 0.61, 0.76, 0.29, 0.62)
             home.divider:SetGradientAlpha("VERTICAL", 0.28, 0.35, 0.07, 0.10, 0.78, 0.79, 0.33, 0.72)

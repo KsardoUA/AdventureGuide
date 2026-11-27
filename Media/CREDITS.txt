@@ -214,3 +214,12 @@ https://render.worldofwarcraft.com/us/npcs/zoom/creature-display-30721.jpg
 Burning Crusade world boss scene: original generated fantasy landscape. Kazzak thumbnail cropped from author-supplied screenshot; Doomwalker from the existing Blizzard creature render.
 
 Burning Crusade dungeon boss-list cutouts adapted from the existing static creature model renders.
+
+Classic: supplied raid and dungeon screenshots adapted for journal cards and portraits.
+Original fantasy environment backdrops for Classic model panels.
+Static creature renders from Blizzard:
+https://render.worldofwarcraft.com/us/npcs/zoom/
+Creature and item data from AzerothCore:
+https://github.com/azerothcore/azerothcore-wotlk
+AtlasLoot OriginalWoW and Atlas plates supplied by the addon author.
+Classic 0.46: additional dungeon cards, four missing boss list portraits and lore reference screenshots from supplied dungeons_2.zip.

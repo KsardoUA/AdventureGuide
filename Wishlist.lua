@@ -42,7 +42,7 @@ local function Sources()
     return catalogs
 end
 
-local modes = { "5N", "5H", "10N", "10H", "25N", "25H" }
+local modes = { "5N", "5H", "10N", "10H", "20N", "25N", "25H", "40N" }
 function W.Entries()
     local entries, sources = {}, Sources()
     for rank, mode in ipairs(modes) do

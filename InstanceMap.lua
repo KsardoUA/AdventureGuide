@@ -107,7 +107,7 @@ function Map:Render()
         local boss = BossForPin(instance, point[1])
         if boss and self.bossVisible(boss) then
             local art = PortraitForBoss(boss, self.enemyFaction)
-            if not art and instance.expansion == "TBC" then art = MEDIA .. "ui\\map-boss-pin.tga" end
+            if not art and (instance.expansion == "TBC" or instance.expansion == "CLASSIC") then art = MEDIA .. "ui\\map-boss-pin.tga" end
             if art then
                 visible = visible + 1
                 local pin = frame.pins[visible]

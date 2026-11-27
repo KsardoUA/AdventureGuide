@@ -16,3 +16,6 @@ Icecrown Citadel world map artwork by Blizzard Entertainment. Eight original
 English and Russian map floors sourced via Wowhead's static map assets:
 https://wow.zamimg.com/images/wow/maps/enus/original/4812-1.jpg
 https://wow.zamimg.com/images/wow/maps/ruru/original/4812-1.jpg
+
+Classic map plates: Atlas/Images/Maps, from the supplied Atlas archive.
+Classic loot: AtlasLoot_OriginalWoW/originalwow.lua, from the supplied AtlasLoot archive.

@@ -4,7 +4,7 @@
 ## Notes: Encounter Journal style guide for raids. /ag to open.
 ## Notes-ruRU: Путеводитель по рейдам. Команда /ag открывает окно.
 ## Author: Ksardo - Tarren Mill
-## Version: 0.44
+## Version: 0.46
 ## SavedVariables: AdventureGuideDB
 ## SavedVariablesPerCharacter: AdventureGuideWishlist
 
@@ -48,6 +48,10 @@ Data\WrathDungeonTips.lua
 Data\BurningCrusadeArt.lua
 Data\BurningCrusadeModels.lua
 Data\BurningCrusadeMaps.lua
+Data\Classic.lua
+Data\ClassicLootProfiles.lua
+Data\ClassicArt.lua
+Data\ClassicMaps.lua
 Wishlist.lua
 ChatLinks.lua
 AdventureGuide.lua
