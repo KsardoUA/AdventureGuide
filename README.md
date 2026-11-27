@@ -1,28 +1,141 @@
 # AdventureGuide
 
-AdventureGuide is an in-game dungeon and raid journal for World of Warcraft:
-Wrath of the Lich King 3.3.5a, covering Wrath and The Burning Crusade. Use it to prepare for boss encounters, check
-loot by difficulty, and keep track of the items you want.
+![Version](https://img.shields.io/badge/Version-0.46-gold?style=for-the-badge)
+![WoW](https://img.shields.io/badge/World_of_Warcraft-3.3.5a-0070DD?style=for-the-badge)
+![Languages](https://img.shields.io/badge/Languages-EN_%7C_RU-green?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)
 
-## Features
+### Your ultimate in-game dungeon and raid companion.
 
-- Browse Wrath and Burning Crusade dungeons and raids, with boss abilities, lore, and tips for different roles.
-- Explore Burning Crusade world bosses, static boss models, and multi-boss encounter portraits.
-- Browse instance-wide recipes and loot from other enemies where available.
-- Spot Heroic-only mechanics and abilities relevant to tanks and healers.
-- Explore instance maps and jump to boss entries from map markers.
-- Filter loot by class, specialization, and equipment slot.
-- Save items to a per-character wishlist and jump back to their loot sources.
-- Search for bosses, abilities, and items. Shift-click bosses and abilities to share clickable guide references in chat.
-- Use the guide in English or Russian.
+AdventureGuide is a comprehensive in-game encounter journal for
+**World of Warcraft: Wrath of the Lich King 3.3.5a**, inspired by the
+modern Adventure Guide.
 
-## Installation
+Explore boss mechanics, prepare for encounters, discover equipment
+upgrades, navigate instance maps, and manage your personal loot wishlist
+— all without leaving the game.
 
-1. Download `AdventureGuide_0.44.zip` from the Releases page.
-2. Extract the `AdventureGuide` folder into `World of Warcraft/Interface/AddOns`.
+---
+
+## 🌍 Supported Expansions
+
+| Expansion | Raids | Dungeons | World Bosses |
+|:---|:---:|:---:|:---:|
+| Classic | ✅ | ✅ | ✅ |
+| The Burning Crusade | ✅ | ✅ | ✅ |
+| Wrath of the Lich King | ✅ | ✅ | — |
+
+---
+
+## ⚔️ Features
+
+### 📖 Encounter Journal
+
+- Detailed boss abilities and spell tooltips.
+- Difficulty-specific encounter mechanics.
+- Heroic-only ability indicators.
+- Tank and healer ability indicators.
+- Role-based combat strategies and recommendations.
+- Instance and boss lore descriptions.
+
+### 🛡️ Advanced Loot System
+
+- Browse loot tables by encounter and difficulty.
+- Filter equipment by class, specialization, and equipment slot.
+- Intelligent stat-based filtering for tanks, healers, and damage dealers.
+- Automatically select your character's class.
+- Browse raid recipes and loot from other enemies.
+
+### ⭐ Personal Loot Wishlist
+
+- Save equipment you want to obtain.
+- Maintain a separate wishlist for each character.
+- Quickly navigate to the original loot source.
+
+### 🗺️ Interactive Instance Maps
+
+- Explore raid and dungeon maps.
+- Switch between floors and areas.
+- View boss locations directly on the map.
+- Click boss markers to open the corresponding journal entry.
+
+### 🐉 Boss Models & Artwork
+
+- Static boss models and custom portraits.
+- Themed backgrounds for raids and dungeons.
+- Individual models for multi-boss encounters.
+- Detailed instance artwork.
+
+### 🔎 Integrated Search & Chat Links
+
+- Search for bosses, abilities, and equipment.
+- Share boss and ability links using Shift + Click.
+- Click shared AdventureGuide links to open the corresponding
+  encounter or ability directly in the journal.
+
+### 🌐 Localization
+
+- English — enUS
+- Russian — ruRU
+
+---
+
+## 📦 Installation
+
+1. Download **AdventureGuide_0.46.zip** from the
+   [Releases](../../releases/latest) page.
+2. Extract the `AdventureGuide` folder into:
+
+   `World of Warcraft/Interface/AddOns/`
+
 3. Enable AdventureGuide on the character selection screen.
-4. Log in and type `/ag` or use the minimap button to open the guide.
+4. Log into the game.
+5. Click the minimap icon or use the command `/ag`.
 
-## Release notes
+---
 
-See [CHANGELOG.md](CHANGELOG.md) for the changes from 0.35 to 0.44.
+## 🆕 Latest Release — v0.46
+
+### Classic Expansion Update
+
+AdventureGuide now supports all three eras of World of Warcraft.
+
+The Classic expansion update introduces:
+
+- 5 Classic raids.
+- 26 dungeon sections.
+- A dedicated World Bosses category.
+- 274 boss and rare enemy entries.
+- 267 static boss models.
+- 272 boss portraits.
+- 266 encounters with ability data.
+- 216 encounters with role-based combat recommendations.
+- Interactive maps, loot tables, and localized lore.
+
+See [CHANGELOG.md](CHANGELOG.md) for the update history.
+
+[![Download](https://img.shields.io/badge/Download-Latest_Release-gold?style=for-the-badge&logo=github)](../../releases/latest)
+
+---
+
+## 🤝 Contributions
+
+AdventureGuide is an actively developed community project.
+
+Feedback, bug reports, suggestions, and contributions are always welcome.
+
+If you discover incorrect loot, missing abilities, localization issues,
+or encounter mechanics that need improvement, please report them in
+the [Issues](../../issues) section.
+
+---
+
+## 👤 Author
+
+**Ksardo — Tarren Mill**
+
+Developed by a passionate World of Warcraft player, for the community.
+
+---
+
+*Made for the World of Warcraft community.*
