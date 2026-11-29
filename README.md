@@ -1,6 +1,6 @@
 # AdventureGuide
 
-![Version](https://img.shields.io/badge/Version-0.46-gold?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-0.48-gold?style=for-the-badge)
 ![WoW](https://img.shields.io/badge/World_of_Warcraft-3.3.5a-0070DD?style=for-the-badge)
 ![Languages](https://img.shields.io/badge/Languages-EN_%7C_RU-green?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)
@@ -46,6 +46,14 @@ upgrades, navigate instance maps, and manage your personal loot wishlist
 - Automatically select your character's class.
 - Browse raid recipes and loot from other enemies.
 
+### 🧩 Class Equipment Sets
+
+- Browse PvE class sets across all three expansions, newest tiers first.
+- Select expansion, class, and specialization; defaults to your character.
+- View complete sets in horizontal icon rows, with native item tooltips and Shift + Click item links.
+- View localized set names, item levels and acquisition sources.
+- Includes Classic T0–T3 and extra class sets, TBC D3/T4–T6, and WotLK T7–T10 with faction-specific T9.
+
 ### ⭐ Personal Loot Wishlist
 
 - Save equipment you want to obtain.
@@ -82,7 +90,7 @@ upgrades, navigate instance maps, and manage your personal loot wishlist
 
 ## 📦 Installation
 
-1. Download **AdventureGuide_0.46.zip** from the
+1. Download **AdventureGuide_0.48.zip** from the
    [Releases](../../releases/latest) page.
 2. Extract the `AdventureGuide` folder into:
 
@@ -94,13 +102,17 @@ upgrades, navigate instance maps, and manage your personal loot wishlist
 
 ---
 
-## 🆕 Latest Release — v0.46
+## 🆕 Latest Release — v0.48
 
-### Classic Expansion Update
+### Class Equipment Sets Update
 
-AdventureGuide now supports all three eras of World of Warcraft.
+- New Equipment Sets tab with 387 set variants and 2,072 unique item IDs.
+- Class and specialization selection, faction-aware T9, native item tooltips and chat links.
+- Localized set names and compact item levels (ilvl).
 
-The Classic expansion update introduces:
+### Classic Expansion Coverage
+
+AdventureGuide supports all three eras of World of Warcraft. Its Classic content includes:
 
 - 5 Classic raids.
 - 26 dungeon sections.

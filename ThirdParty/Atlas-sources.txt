@@ -19,3 +19,7 @@ https://wow.zamimg.com/images/wow/maps/ruru/original/4812-1.jpg
 
 Classic map plates: Atlas/Images/Maps, from the supplied Atlas archive.
 Classic loot: AtlasLoot_OriginalWoW/originalwow.lua, from the supplied AtlasLoot archive.
+
+Class PvE equipment sets: item IDs adapted from the supplied AtlasLoot Enhanced
+OriginalWoW, BurningCrusade and WrathoftheLichKing tier and dungeon set tables.
+See Data/EquipmentSets.lua.

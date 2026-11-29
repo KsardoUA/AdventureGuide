@@ -1,8 +1,52 @@
 # AdventureGuide — Changelog
 
-**Latest version:** v0.46 · **Game client:** World of Warcraft 3.3.5a · **Languages:** English / Russian
+**Latest version:** v0.48 · **Game client:** World of Warcraft 3.3.5a · **Languages:** English / Russian
 
 [Download latest release](https://github.com/KsardoUA/AdventureGuide/releases/latest)
+
+## v0.48 — Localized Equipment Set Names
+
+### Изменения
+
+- Добавлены русские и английские названия всех 387 вариантов классовых комплектов.
+- Заголовки отображают тир, название комплекта и сокращённый уровень предметов: «ур. предм.» / «ilvl».
+- Сохранены внешний вид вкладки, фильтры, тултипы и источники получения.
+
+### English release notes
+
+- Localized names for all 387 class set variants.
+- Set headings now display tier, set name and compact item level.
+- Existing layout, filters, item tooltips and acquisition sources remain unchanged.
+
+---
+
+## v0.47 — Class Equipment Sets
+
+### Изменения
+
+- Добавлена отдельная вкладка «Комплекты» для классовых PvE-наборов всех трёх дополнений.
+- 387 вариантов комплектов и 2072 уникальных предмета на основе AtlasLoot.
+- Classic: T0, T0.5, T1, T2, T2.5, T3, ZG и AQ20; TBC: D3 и T4–T6; WotLK: T7–T10, включая все варианты уровня предметов и фракционные варианты T9.
+- Выбор дополнения, класса и специализации, с автоматическим выбором класса и специализации персонажа.
+- Предметы отображаются горизонтально, комплекты отсортированы от новых к старым; показаны источники и уровни предметов.
+- Игровые тултипы и ссылки в чат через Shift + Click.
+- Для рыцарей смерти «Кровь» показывает танковый комплект, «Лёд» и «Нечестивость» — комплект ДД. В Classic и TBC комплекты ДК отсутствуют.
+- Поддерживаются enUS и ruRU. PvP и универсальные неклассовые комплекты не включены.
+
+### English release notes
+
+- Added a dedicated Equipment Sets tab for PvE class sets across Classic, TBC and WotLK.
+- 387 set variants and 2,072 distinct item IDs sourced from AtlasLoot.
+- Expansion, class and specialization selectors with character defaults; faction-aware Tier 9.
+- Newest sets first, horizontal item icons, native tooltips, item levels, sources and Shift + Click links.
+- Death Knight Blood uses tank sets; Frost and Unholy use DPS sets. No Death Knight sets in Classic or TBC.
+- English and Russian localization. PvP and generic non-class sets are not included.
+
+**Verification:** Lua loading, set selection, title formatting in both locales, and archive integrity checked. Full client-side testing has not been performed by the assistant.
+
+Подробнее / More details: [Coverage_Sets_RU.md](Coverage_Sets_RU.md).
+
+---
 
 ## v0.46 — Classic Expansion Update
 

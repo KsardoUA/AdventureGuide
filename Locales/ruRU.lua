@@ -92,3 +92,5 @@ L.Register("ruRU", {
     ["Click: open / close"] = "Клик: открыть / закрыть",
     ["Drag: move the button"] = "Перетащить: переместить кнопку",
 })
+
+AdventureGuide.Locale.Register("ruRU", { ["Equipment sets"] = "Комплекты" })

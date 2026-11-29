@@ -4,7 +4,7 @@
 ## Notes: Encounter Journal style guide for raids. /ag to open.
 ## Notes-ruRU: Путеводитель по рейдам. Команда /ag открывает окно.
 ## Author: Ksardo - Tarren Mill
-## Version: 0.46
+## Version: 0.48
 ## SavedVariables: AdventureGuideDB
 ## SavedVariablesPerCharacter: AdventureGuideWishlist
 
@@ -54,4 +54,6 @@ Data\ClassicArt.lua
 Data\ClassicMaps.lua
 Wishlist.lua
 ChatLinks.lua
+Data\EquipmentSets.lua
+EquipmentSets.lua
 AdventureGuide.lua

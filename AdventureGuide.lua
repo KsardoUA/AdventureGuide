@@ -1420,6 +1420,7 @@ end
 local function BuildHome()
     for _, c in ipairs(homeCards) do c:Hide() end
     home.about:Hide()
+    AG.Sets.Hide()
     home.scroll:Show()
     if state.tab == "ABOUT" then
         AG.Wishlist.Hide()
@@ -1437,6 +1438,12 @@ local function BuildHome()
     end
     AG.Wishlist.Hide()
     home.expDrop:Show()
+    if state.tab == "SETS" then
+        AG.Sets.Render(home.frame, state.expansion, RequestItem)
+        if home.scroll.UpdateScrollChildRect then home.scroll:UpdateScrollChildRect() end
+        home.scroll:SetVerticalScroll(math.min(home.scroll:GetVerticalScroll(), home.scroll:GetVerticalScrollRange()))
+        return
+    end
     local cols = CARD_COLUMNS
     local n = 0
     for _, raid in ipairs(InstanceList()) do
@@ -1604,16 +1611,16 @@ function AG:Update()
         SetButtonArt(t, selected)
         t:SetHeight(selected and 30 or 25)
     end
-    home.root:Hide(); left.frame:Hide(); right.frame:Hide(); right.overview:Hide()
+    home.root:Hide(); AG.Sets.Hide(); left.frame:Hide(); right.frame:Hide(); right.overview:Hide()
     for _, t in ipairs(sideTabs) do t:Hide() end
     right.modelHolder:Hide(); right.bossTitle:Hide()
 
     if not state.raid then
-        local titles = { ABOUT = "About the addon", WISHLIST = "Wishlist", RAIDS = "Raids", DUNGEONS = "Dungeons" }
+        local titles = { ABOUT = "About the addon", WISHLIST = "Wishlist", SETS = "Equipment sets", RAIDS = "Raids", DUNGEONS = "Dungeons" }
         home.title:SetText(T(titles[state.tab]))
         home.root:Show()
-        local burningCrusade = state.expansion == "TBC" and (state.tab == "RAIDS" or state.tab == "DUNGEONS")
-        local classic = state.expansion == "CLASSIC" and (state.tab == "RAIDS" or state.tab == "DUNGEONS")
+        local burningCrusade = state.expansion == "TBC" and (state.tab == "RAIDS" or state.tab == "DUNGEONS" or state.tab == "SETS")
+        local classic = state.expansion == "CLASSIC" and (state.tab == "RAIDS" or state.tab == "DUNGEONS" or state.tab == "SETS")
         home.bg:SetTexture(UI .. (classic and "bg-raids-classic.tga" or burningCrusade and "bg-raids-burning-crusade.tga" or "bg-raids-ice"))
         if classic then
             home.bg:SetVertexColor(1, 1, 1)
@@ -1923,7 +1930,7 @@ local function CreateMain()
     f.crumbRaid = MakeCrumb(f, false, true); f.crumbRaid:SetPoint("LEFT", f.crumbHome, "RIGHT", -14, 0)
     f.crumbBoss = MakeCrumb(f, false, true); f.crumbBoss:SetPoint("LEFT", f.crumbRaid, "RIGHT", -2, 0)
     f.crumbHome:SetScript("OnClick", function()
-        if state.tab == "WISHLIST" or state.tab == "ABOUT" then
+        if state.tab == "WISHLIST" or state.tab == "ABOUT" or state.tab == "SETS" then
             state.tab = "RAIDS"
             home.scroll:SetVerticalScroll(0)
         end
@@ -1971,6 +1978,7 @@ local function CreateMain()
     MakeBottomTab("RAIDS", T("Raids"))
     MakeBottomTab("DUNGEONS", T("Dungeons"))
     MakeBottomTab("WISHLIST", T("Wishlist"))
+    MakeBottomTab("SETS", T("Equipment sets"))
     MakeBottomTab("ABOUT", T("About the addon"))
 
     -- HOME view
@@ -2036,6 +2044,11 @@ local function CreateMain()
     home.scroll:SetScript("OnMouseWheel", function(self, delta)
         self:SetVerticalScroll(math.max(0, math.min(self:GetVerticalScrollRange(), self:GetVerticalScroll() - delta * 48)))
     end)
+
+    AG.Sets.CreateControls(home.root, home.expDrop, MakeDrop, function()
+        home.scroll:SetVerticalScroll(0)
+        BuildHome()
+    end, JournalFont)
 
     -- RAID view: left
     left.frame = CreateFrame("Frame", nil, f)
@@ -2227,7 +2240,7 @@ local function CreateMain()
         end
         if retryTicks > 25 then wipe(pendingItems) end
         if changed then
-            if state.tab == "WISHLIST" then BuildHome() else AG:RenderRight() end
+            if state.tab == "WISHLIST" then BuildHome() elseif state.tab == "SETS" then AG.Sets.RefreshIcons() else AG:RenderRight() end
         end
     end)
 
