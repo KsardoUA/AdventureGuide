@@ -1,3 +1,71 @@
+# AdventureGuide — Changelog
+
+**Latest version:** v0.46 · **Game client:** World of Warcraft 3.3.5a · **Languages:** English / Russian
+
+[Download latest release](https://github.com/KsardoUA/AdventureGuide/releases/latest)
+
+## v0.46 — Classic Expansion Update
+
+### Изменения
+
+- Обновлены главные изображения и круглые иконки 17 разделов подземелий Classic на основе 14 исходных иллюстраций.
+- Уточнены лоровые описания этих подземелий на русском и английском языках с учётом версии 3.3.5a.
+- Добавлены четыре недостающих портрета: Командир Спрингвейл, Чарлга Остробок, Мастер-канонир Вилли и Архивариус Галфорд.
+- Сохранён существующий функционал карт, фильтров добычи, поиска, моделей и способностей для всех трёх дополнений.
+
+### English release notes
+
+- Refreshed instance artwork and circular icons for 17 Classic dungeon sections using 14 source illustrations.
+- Refined English and Russian dungeon lore to match the 3.3.5a era.
+- Added four missing boss portraits: Commander Springvale, Charlga Razorflank, Cannon Master Willey and Archivist Galford.
+- Preserved existing maps, loot filters, search, boss models and ability data across all three expansions.
+
+### Classic coverage / Покрытие Classic
+
+| Content / Контент | Total / Всего |
+| --- | ---: |
+| Raids / Рейды | 5 |
+| World Bosses category / Раздел мировых боссов | 1 |
+| Dungeon sections / Разделы подземелий | 26 |
+| Boss and rare enemy entries / Боссы и редкие противники | 274 |
+| Static boss models / Статичные модели | 267 |
+| Boss portraits / Портреты | 272 |
+| Encounters with ability data / Встречи со способностями | 266 |
+| Encounters with role tips / Встречи с советами по ролям | 216 |
+| Unique loot items / Уникальные предметы | 2,173 |
+
+**Known limitations / Известные ограничения:** 2 недостающих портрета, 7 полноразмерных моделей и 8 встреч без подтверждённых способностей. Некоторые тактические заметки и координаты требуют уточнения. Lua-данные проверены для обеих локализаций; полноценное тестирование в игровом клиенте не проводилось.
+
+Two boss portraits, seven full-size models and eight encounters without verified ability data remain incomplete. Some role tips and map coordinates require further verification. Lua data loading was checked in both locales; a full in-game test was not performed.
+
+Подробнее / More details: [Coverage_Classic_RU.md](Coverage_Classic_RU.md).
+
+---
+
+## v0.45 — Classic Content Integration
+
+### Изменения
+
+- Добавлена поддержка Classic: Огненные Недра, Логово Крыла Тьмы, Руины Ан'Киража, Храм Ан'Киража, Зул'Гуруб, мировые боссы и 26 разделов подземелий.
+- Добавлены 274 записи боссов, редких противников и составных событий.
+- Наполнены вкладки способностей и обзора, добавлены лоровые описания и локализация.
+- Добавлены карты, переключение зон и кликабельные маркеры боссов.
+- Интегрированы добыча, рецепты и добыча с других противников с поддержкой существующего фильтра по классам, специализациям и слотам.
+- Добавлены 267 статичных моделей, 268 портретов, тематические фоны и обложки локаций.
+- Сохранена совместимость с клиентом 3.3.5a: Ониксия и Наксрамас остаются в разделе Wrath of the Lich King.
+
+### English release notes
+
+- Introduced Classic support: Molten Core, Blackwing Lair, Ruins of Ahn'Qiraj, Temple of Ahn'Qiraj, Zul'Gurub, World Bosses and 26 dungeon sections.
+- Added 274 boss, rare enemy and multi-creature encounter entries.
+- Added ability data, role-based tips, lore and localization.
+- Integrated instance maps, area selection and clickable boss markers.
+- Added loot tables, recipes and trash loot with existing class, specialization and slot filters.
+- Added 267 static models, 268 boss portraits, themed backgrounds and instance artwork.
+- Retained 3.3.5a encounter structure: Onyxia and Naxxramas remain in the Wrath of the Lich King category.
+
+---
+
 # AdventureGuide 0.44 — обновление с 0.35
 
 Стабильная сборка для World of Warcraft 3.3.5a. Крупное обновление добавляет поддержку The Burning Crusade и расширяет возможности путеводителя для Wrath of the Lich King.
