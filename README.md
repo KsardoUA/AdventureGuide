@@ -136,6 +136,16 @@ See [CHANGELOG.md](CHANGELOG.md) for the update history.
 
 ---
 
+## ❤️ Support the Project
+
+AdventureGuide is free for everyone. If the addon has helped you, you can support its continued development with a voluntary donation. Your support helps me dedicate more time to new features, improvements and maintenance.
+
+[![Support AdventureGuide](https://img.shields.io/badge/Support-AdventureGuide-D946EF?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://donatello.to/KsardoUA)
+
+Thank you for supporting AdventureGuide!
+
+---
+
 ## 🤝 Contributions
 
 AdventureGuide is an actively developed community project.
