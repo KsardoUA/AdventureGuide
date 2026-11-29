@@ -1,8 +1,28 @@
 # AdventureGuide — Changelog
 
-**Latest version:** v0.48 · **Game client:** World of Warcraft 3.3.5a · **Languages:** English / Russian
+**Latest version:** v0.49 · **Game client:** World of Warcraft 3.3.5a · **Languages:** English / Russian
 
 [Download latest release](https://github.com/KsardoUA/AdventureGuide/releases/latest)
+
+## v0.49 — Equipment Set Localization Fix
+
+### Изменения
+
+- Исправлены русские названия T10 рыцаря смерти: «Латы повелителя Плети» для танка и «Броня повелителя Плети» для ДД.
+- Для всех 387 вариантов названия комплектов теперь определяются непосредственно из игрового тултипа, если данные предмета доступны.
+- При отсутствии данных клиента используется резервное название; заголовки обновляются после загрузки предметов.
+- ID предметов, специализации, сортировка, источники и внешний вид вкладки сохранены.
+
+### English release notes
+
+- Corrected Russian Death Knight Tier 10 tank and DPS set names.
+- Equipment set titles now prioritize the actual localized in-game item-set tooltip.
+- Set names refresh as item data loads, with a fallback when tooltip data is unavailable.
+- Preserved item IDs, specialization selection, sorting, sources and layout.
+
+**Verification:** Lua logic tested for all 387 variants in both locales using simulated tooltips; ZIP integrity verified. Full in-game validation remains pending.
+
+---
 
 ## v0.48 — Localized Equipment Set Names
 

@@ -1,6 +1,6 @@
 # AdventureGuide
 
-![Version](https://img.shields.io/badge/Version-0.48-gold?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-0.49-gold?style=for-the-badge)
 ![WoW](https://img.shields.io/badge/World_of_Warcraft-3.3.5a-0070DD?style=for-the-badge)
 ![Languages](https://img.shields.io/badge/Languages-EN_%7C_RU-green?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)
@@ -90,7 +90,7 @@ upgrades, navigate instance maps, and manage your personal loot wishlist
 
 ## 📦 Installation
 
-1. Download **AdventureGuide_0.48.zip** from the
+1. Download **AdventureGuide_0.49.zip** from the
    [Releases](../../releases/latest) page.
 2. Extract the `AdventureGuide` folder into:
 
@@ -102,7 +102,13 @@ upgrades, navigate instance maps, and manage your personal loot wishlist
 
 ---
 
-## 🆕 Latest Release — v0.48
+## 🆕 Latest Release — v0.49
+
+### Equipment Set Localization Fix
+
+- Corrected Russian Death Knight Tier 10 set names: tank and DPS variants.
+- Set titles now use native game tooltip names when available, with a fallback for unavailable items.
+- All 387 set variants retain their original item IDs and specialization filters.
 
 ### Class Equipment Sets Update
 

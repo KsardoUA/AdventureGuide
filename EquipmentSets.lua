@@ -33,11 +33,52 @@ local sources = {
 }
 local function Local(en, ru) return L.code == "ruRU" and ru or en end
 
--- The first item uniquely identifies the set variant in our AtlasLoot data.
+-- The localized name printed by the actual item-set tooltip is authoritative.
+-- The AtlasLoot name is retained only as a fallback when the client has no data.
+local setNameTip, setNameCache = nil, {}
+local function NativeSetName(id)
+    if setNameCache[id] then return setNameCache[id] end
+    if not (GetItemInfo and GetItemInfo(id) and CreateFrame and UIParent) then return nil end
+    if not setNameTip then
+        setNameTip = CreateFrame("GameTooltip", "AdventureGuideSetNameTip", UIParent, "GameTooltipTemplate")
+    end
+    setNameTip:SetOwner(UIParent, "ANCHOR_NONE")
+    setNameTip:ClearLines()
+    local ok = pcall(setNameTip.SetHyperlink, setNameTip, "item:" .. id)
+    local result
+    if ok then
+        for index = 2, setNameTip:NumLines() do
+            local line = _G["AdventureGuideSetNameTipTextLeft" .. index]
+            local text = line and line:GetText()
+            if text then
+                text = text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+                local name, total = text:match("^%s*(.-)%s*%(%s*%d+%s*/%s*(%d+)%s*%)%s*$")
+                if name and name ~= "" and tonumber(total) >= 2 then
+                    result = name
+                    break
+                end
+            end
+        end
+    end
+    setNameTip:Hide()
+    if result then setNameCache[id] = result end
+    return result
+end
+
 function S.GetTitle(entry)
-    local names = AG.equipmentSetNames[entry[3][1]]
+    local id = entry[3][1]
+    local names = AG.equipmentSetNames[id]
+    local setName = NativeSetName(id)
+    -- Try another piece if the representative item is not yet cached.
+    if not setName then
+        for i = 2, #entry[3] do
+            setName = NativeSetName(entry[3][i])
+            if setName then break end
+        end
+    end
+    if not setName and names then setName = Local(names[1], names[2]) end
     local title = entry[1]
-    if names then title = title .. " — " .. Local(names[1], names[2]) end
+    if setName then title = title .. " — " .. setName end
     if entry[2] > 0 then
         title = title .. " (" .. Local("ilvl ", "ур. предм. ") .. entry[2] .. ")"
     end
@@ -153,6 +194,7 @@ local function MakeItem(row, number)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetHyperlink("item:" .. self.itemID)
         GameTooltip:Show()
+        if row.entry then row.title:SetText(S.GetTitle(row.entry)) end
     end)
     button:SetScript("OnLeave", function() GameTooltip:Hide() end)
     button:SetScript("OnClick", function(self)
@@ -176,6 +218,7 @@ function S.RefreshIcons()
     for _, row in ipairs(rows) do
         if row:IsShown() then
             for _, b in ipairs(row.buttons) do if b:IsShown() and b.itemID then RefreshItem(b) end end
+            if row.entry then row.title:SetText(S.GetTitle(row.entry)) end
         end
     end
 end
@@ -204,6 +247,7 @@ function S.Render(parent, expansion, request)
         row:ClearAllPoints()
         row:SetPoint("TOPLEFT", parent, "TOPLEFT", 0, -(i - 1) * 101)
         row:SetPoint("TOPRIGHT", parent, "TOPRIGHT", 0, -(i - 1) * 101)
+        row.entry = entry
         row.title:SetText(S.GetTitle(entry))
         row.source:SetText(entry[1] .. "  —  " .. Local("Source: ", "Источник: ") .. sources[entry[1]][L.code == "ruRU" and 2 or 1])
         for _, b in ipairs(row.buttons) do b:Hide(); b.itemID = nil end
