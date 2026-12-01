@@ -38,7 +38,7 @@ upgrades, navigate instance maps, and manage your personal loot wishlist
 - Role-based combat strategies and recommendations.
 - Instance and boss lore descriptions.
 
-### Suggested Content
+### 📜 Suggested Content
 
 - Personalized activities based on character level, class, specialization and equipped item level.
 - Daily and weekly quests, random dungeons, raids, PvP, seasonal events, fishing contests, achievements, reputation, professions and legendary items.
