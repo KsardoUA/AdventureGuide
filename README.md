@@ -1,6 +1,6 @@
 # AdventureGuide
 
-![Version](https://img.shields.io/badge/Version-0.49-gold?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-0.57-gold?style=for-the-badge)
 ![WoW](https://img.shields.io/badge/World_of_Warcraft-3.3.5a-0070DD?style=for-the-badge)
 ![Languages](https://img.shields.io/badge/Languages-EN_%7C_RU-green?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)
@@ -37,6 +37,15 @@ upgrades, navigate instance maps, and manage your personal loot wishlist
 - Tank and healer ability indicators.
 - Role-based combat strategies and recommendations.
 - Instance and boss lore descriptions.
+
+### Suggested Content
+
+- Personalized activities based on character level, class, specialization and equipped item level.
+- Daily and weekly quests, random dungeons, raids, PvP, seasonal events, fishing contests, achievements, reputation, professions and legendary items.
+- Possible loot recommendations check equipment and bags, integrate the wishlist and link directly to the relevant encounter.
+- Find NPC on the world map, with optional TomTom navigation.
+- Configurable recommendation categories per character through Interface → AddOns → AdventureGuide.
+- Suggested Content is the default opening tab.
 
 ### 🛡️ Advanced Loot System
 
@@ -90,7 +99,7 @@ upgrades, navigate instance maps, and manage your personal loot wishlist
 
 ## 📦 Installation
 
-1. Download **AdventureGuide_0.49.zip** from the
+1. Download the latest ZIP archive from the
    [Releases](../../releases/latest) page.
 2. Extract the `AdventureGuide` folder into:
 
@@ -102,13 +111,15 @@ upgrades, navigate instance maps, and manage your personal loot wishlist
 
 ---
 
-## 🆕 Latest Release — v0.49
+## 🆕 Latest Project Version — v0.57
 
-### Equipment Set Localization Fix
+### Suggested Content Update
 
-- Corrected Russian Death Knight Tier 10 set names: tank and DPS variants.
-- Set titles now use native game tooltip names when available, with a fallback for unavailable items.
-- All 387 set variants retain their original item IDs and specialization filters.
+- Personalized recommendations, quest integration, and interactive reward chests.
+- NPC waypoints and optional TomTom integration.
+- Native addon settings and per-character recommendation filters.
+- Larger boss markers, updated activity icons, and reordered navigation.
+- The Suggested Content tab opens automatically.
 
 ### Class Equipment Sets Update
 

@@ -99,7 +99,7 @@ function Map:Render()
     frame.canvas:SetWidth(width)
     frame.canvas:SetHeight(height)
     RenderMapTexture(frame, area, file, width, height)
-    local pinSize = math.max(15, math.min(29, width * 0.053, height * 0.053))
+    local pinSize = math.max(18, math.min(35, width * 0.064, height * 0.064))
 
     for _, pin in ipairs(frame.pins) do pin:Hide() end
     local visible = 0

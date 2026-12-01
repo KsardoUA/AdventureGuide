@@ -2,6 +2,7 @@ local L = AdventureGuide.Locale
 if L.code ~= "ruRU" then return end
 
 L.Register("ruRU", {
+    ["Suggested Content"] = "Рекомендуемый контент",
     ["Wishlist"] = "Хочу добыть",
     ["Add to wishlist"] = "Хочу добыть",
     ["Remove from wishlist"] = "Убрать из списка «Хочу добыть»",

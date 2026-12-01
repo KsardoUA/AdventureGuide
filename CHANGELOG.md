@@ -1,8 +1,34 @@
 # AdventureGuide — Changelog
 
-**Latest version:** v0.49 · **Game client:** World of Warcraft 3.3.5a · **Languages:** English / Russian
+**Latest version:** v0.57 · **Game client:** World of Warcraft 3.3.5a · **Languages:** English / Russian
 
 [Download latest release](https://github.com/KsardoUA/AdventureGuide/releases/latest)
+
+## v0.57 — Suggested Content Update (since v0.49)
+
+### Изменения
+
+- Новая вкладка «Рекомендуемый контент» с персональными карточками заданий, рейдов, подземелий, PvP, событий, профессий, репутаций, достижений и других активностей.
+- Подбор направлений по уровню персонажа и экипировки. Возможная добыча учитывает специализацию, надетые предметы, сумки, список желаний и доступные сведения о сохранениях рейдов.
+- Интерактивные сундуки наград с игровыми подсказками и переходом к источнику добычи.
+- Поддержка ежедневных и еженедельных заданий с учётом данных клиента и открытого диалога НПС.
+- Метки квестодателей на карте и необязательная интеграция TomTom.
+- Настройки в «Интерфейс → Модификации»: размер окна, категории рекомендаций отдельно для каждого персонажа, сведения об аддоне.
+- Увеличены маркеры боссов на картах, обновлены иконки активностей, исправлены пустые карточки и изменение высоты окна.
+- Новый порядок вкладок; «Рекомендуемый контент» открывается по умолчанию.
+
+### English release notes
+
+- Added personalized Suggested Content cards for quests, raids, dungeons, PvP, events, professions, reputation, achievements and other activities.
+- Character-aware loot recommendations with inventory checks, wishlist integration and interactive reward tooltips.
+- NPC quest integration, world map waypoints and optional TomTom navigation.
+- Native addon settings with adjustable window scale and per-character category preferences.
+- Enlarged boss map markers, refreshed activity icons, fixed blank cards and preserved window size.
+- Reordered bottom tabs and made Suggested Content the default opening page.
+
+**Verification:** Automated Lua tests passed for enUS and ruRU; ZIP integrity verified.
+
+---
 
 ## v0.49 — Equipment Set Localization Fix
 

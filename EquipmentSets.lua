@@ -98,6 +98,7 @@ end
 
 local rows, empty, classDrop, specDrop = {}, nil, nil, nil
 local selectedClass, selectedSpec, refresh, font
+local focusTier, focusY
 local unknown = "Interface\\Icons\\INV_Misc_QuestionMark"
 local flat = "Interface\\Buttons\\WHITE8X8"
 
@@ -223,6 +224,22 @@ function S.RefreshIcons()
     end
 end
 
+-- Used only when a player clicks a recommendation; regular dropdowns keep
+-- their original behavior and selection.
+function S.SelectForRecommendation(class, spec, tier)
+    if AG.LootFilter.classes[class] then
+        selectedClass = class
+        selectedSpec = AG.LootFilter.classes[class][spec or 1] and (spec or 1) or 1
+    end
+    focusTier, focusY = tier, nil
+end
+
+function S.ConsumeFocus()
+    local y = focusY
+    focusTier, focusY = nil, nil
+    return y
+end
+
 function S.Render(parent, expansion, request)
     S.Hide()
     classDrop:Show(); specDrop:Show()
@@ -242,6 +259,7 @@ function S.Render(parent, expansion, request)
         return
     end
     for i, entry in ipairs(entries) do
+        if focusTier == entry[1] and focusY == nil then focusY = (i - 1) * 101 end
         local row = rows[i]
         if not row then row = MakeRow(parent); rows[i] = row end
         row:ClearAllPoints()

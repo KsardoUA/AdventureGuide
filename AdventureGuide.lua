@@ -104,7 +104,7 @@ local function CurStyle() return STYLES[1] end
 -- State
 ------------------------------------------------------------------------
 local state = {
-    expansion = "WOTLK", tab = "RAIDS", raid = nil, boss = nil,
+    expansion = "WOTLK", tab = "SUGGESTED", raid = nil, boss = nil,
     diff = "10N", panel = "OVERVIEW", slot = nil, class = nil, spec = nil,
     modelIndex = 1, groupClosed = {}, abilOpen = {},
 }
@@ -1422,6 +1422,14 @@ local function BuildHome()
     home.about:Hide()
     AG.Sets.Hide()
     home.scroll:Show()
+    if state.tab == "SUGGESTED" then
+        AG.Wishlist.Hide()
+        home.expDrop:Hide()
+        home.scroll:Hide()
+        AG.Suggested.Show()
+        return
+    end
+    AG.Suggested.Hide()
     if state.tab == "ABOUT" then
         AG.Wishlist.Hide()
         home.expDrop:Hide()
@@ -1441,7 +1449,8 @@ local function BuildHome()
     if state.tab == "SETS" then
         AG.Sets.Render(home.frame, state.expansion, RequestItem)
         if home.scroll.UpdateScrollChildRect then home.scroll:UpdateScrollChildRect() end
-        home.scroll:SetVerticalScroll(math.min(home.scroll:GetVerticalScroll(), home.scroll:GetVerticalScrollRange()))
+        local focusY = AG.Sets.ConsumeFocus()
+        home.scroll:SetVerticalScroll(math.min(focusY or home.scroll:GetVerticalScroll(), home.scroll:GetVerticalScrollRange()))
         return
     end
     local cols = CARD_COLUMNS
@@ -1499,8 +1508,10 @@ function AG:ApplyLayout()
         f.close:SetPoint("TOPRIGHT", f, "TOPRIGHT", -35, -13); f.close:SetWidth(23); f.close:SetHeight(21)
         f.gear:SetPoint("RIGHT", f.close, "LEFT", -4, 0)
         f.crumbHome:SetPoint("TOPLEFT", f, "TOPLEFT", 80, -39)
-        for i, t in ipairs(f.bottomTabs) do
-            t:ClearAllPoints(); t:SetPoint("TOPLEFT", f, "TOPLEFT", 22 + (i - 1) * 104, -BOOK_BOTTOM + 2)
+        local tabX = 22
+        for _, t in ipairs(f.bottomTabs) do
+            t:ClearAllPoints(); t:SetPoint("TOPLEFT", f, "TOPLEFT", tabX, -BOOK_BOTTOM + 2)
+            tabX = tabX + t:GetWidth() + 6
         end
         home.root:SetPoint("TOPLEFT", f, "TOPLEFT", 22, -72); home.root:SetWidth(BOOK_RIGHT - 34); home.root:SetHeight(361)
         left.frame:SetPoint("TOPLEFT", f, "TOPLEFT", JR.leftX, -JR.topY); left.frame:SetWidth(JR.leftW); left.frame:SetHeight(JR.h)
@@ -1518,8 +1529,10 @@ function AG:ApplyLayout()
         f.close:SetPoint("TOPRIGHT", f, "TOPRIGHT", -4, -4); f.close:SetWidth(32); f.close:SetHeight(32)
         f.gear:SetPoint("RIGHT", f.close, "LEFT", -2, 0)
         f.crumbHome:SetPoint("TOPLEFT", f, "TOPLEFT", 18, -36)
-        for i, t in ipairs(f.bottomTabs) do
-            t:ClearAllPoints(); t:SetPoint("TOPLEFT", f, "BOTTOMLEFT", 22 + (i - 1) * 123, 7)
+        local tabX = 22
+        for _, t in ipairs(f.bottomTabs) do
+            t:ClearAllPoints(); t:SetPoint("TOPLEFT", f, "BOTTOMLEFT", tabX, 7)
+            tabX = tabX + t:GetWidth() + 6
         end
         home.root:SetPoint("TOPLEFT", f, "TOPLEFT", 20, -70); home.root:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -20, 28)
         left.frame:SetPoint("TOPLEFT", f, "TOPLEFT", LEFT_X, -66); left.frame:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", LEFT_X, 28)
@@ -1600,6 +1613,7 @@ end
 
 function AG:Update()
     if not f then return end
+    local suggested=state.tab=="SUGGESTED" and not state.raid
     f.crumbHome:SetText(T("Home"))
     f.crumbRaid:Hide(); f.crumbBoss:Hide()
     if state.raid then
@@ -1612,16 +1626,22 @@ function AG:Update()
         t:SetHeight(selected and 30 or 25)
     end
     home.root:Hide(); AG.Sets.Hide(); left.frame:Hide(); right.frame:Hide(); right.overview:Hide()
+    if state.raid or state.tab ~= "SUGGESTED" then AG.Suggested.Hide() end
     for _, t in ipairs(sideTabs) do t:Hide() end
     right.modelHolder:Hide(); right.bossTitle:Hide()
 
     if not state.raid then
-        local titles = { ABOUT = "About the addon", WISHLIST = "Wishlist", SETS = "Equipment sets", RAIDS = "Raids", DUNGEONS = "Dungeons" }
+        local titles = { ABOUT = "About the addon", WISHLIST = "Wishlist", SETS = "Equipment sets", RAIDS = "Raids", DUNGEONS = "Dungeons", SUGGESTED = "Suggested Content" }
         home.title:SetText(T(titles[state.tab]))
         home.root:Show()
         local burningCrusade = state.expansion == "TBC" and (state.tab == "RAIDS" or state.tab == "DUNGEONS" or state.tab == "SETS")
         local classic = state.expansion == "CLASSIC" and (state.tab == "RAIDS" or state.tab == "DUNGEONS" or state.tab == "SETS")
-        home.bg:SetTexture(UI .. (classic and "bg-raids-classic.tga" or burningCrusade and "bg-raids-burning-crusade.tga" or "bg-raids-ice"))
+        if suggested then
+            home.bg:Hide();home.frost:Hide();home.divider:Hide();home.title:Hide()
+        else
+            home.bg:Show();home.frost:Show();home.divider:Show();home.title:Show()
+            home.bg:SetTexture(UI .. (classic and "bg-raids-classic.tga" or burningCrusade and "bg-raids-burning-crusade.tga" or "bg-raids-ice"))
+        end
         if classic then
             home.bg:SetVertexColor(1, 1, 1)
             home.frost:SetGradientAlpha("VERTICAL", 0.22, 0.09, 0.025, 0, 0.58, 0.24, 0.06, 0.55)
@@ -1630,7 +1650,7 @@ function AG:Update()
             home.bg:SetVertexColor(1, 1, 1)
             home.frost:SetGradientAlpha("VERTICAL", 0.24, 0.34, 0.07, 0, 0.61, 0.76, 0.29, 0.62)
             home.divider:SetGradientAlpha("VERTICAL", 0.28, 0.35, 0.07, 0.10, 0.78, 0.79, 0.33, 0.72)
-        else
+        elseif not suggested then
             home.bg:SetVertexColor(0.81, 0.89, 1)
             home.frost:SetGradientAlpha("VERTICAL", 0.17, 0.39, 0.58, 0, 0.53, 0.83, 0.98, 0.63)
             home.divider:SetGradientAlpha("VERTICAL", 0.085, 0.30, 0.40, 0.08, 0.34, 0.62, 0.69, 0.64)
@@ -1833,6 +1853,32 @@ local function SavePosition()
     if point then DB().pos = { point, relPoint, x, y } end
 end
 
+function AG.PopulateAbout(about)
+    local version = about:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+    version:SetPoint("TOP", about, "TOP", 0, -96)
+    JournalFont(version, 18, true, true)
+    version:SetText(T("Version %s"):format(GetAddOnMetadata("AdventureGuide", "Version") or ""))
+    local author = about:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+    author:SetPoint("TOP", version, "BOTTOM", 0, -12)
+    JournalFont(author, 15, true)
+    author:SetText("Ksardo - Tarren Mill")
+    local repository = CreateFrame("EditBox", nil, about, "InputBoxTemplate")
+    repository:SetWidth(325); repository:SetHeight(25)
+    repository:SetPoint("TOP", author, "BOTTOM", 0, -22)
+    repository:SetAutoFocus(false)
+    local url = "https://github.com/KsardoUA/AdventureGuide"
+    repository:SetText(url)
+    repository:SetScript("OnMouseUp", function(self)
+        self:SetFocus()
+        self:HighlightText()
+    end)
+    repository:SetScript("OnTextChanged", function(self)
+        if self:GetText() ~= url then self:SetText(url); self:HighlightText() end
+    end)
+    repository:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+    repository:SetScript("OnHide", function(self) self:ClearFocus() end)
+end
+
 local function CreateMain()
     local db = DB()
     f = CreateFrame("Frame", "AdventureGuideFrame", UIParent)
@@ -1930,7 +1976,7 @@ local function CreateMain()
     f.crumbRaid = MakeCrumb(f, false, true); f.crumbRaid:SetPoint("LEFT", f.crumbHome, "RIGHT", -14, 0)
     f.crumbBoss = MakeCrumb(f, false, true); f.crumbBoss:SetPoint("LEFT", f.crumbRaid, "RIGHT", -2, 0)
     f.crumbHome:SetScript("OnClick", function()
-        if state.tab == "WISHLIST" or state.tab == "ABOUT" or state.tab == "SETS" then
+        if state.tab == "WISHLIST" or state.tab == "ABOUT" or state.tab == "SETS" or state.tab == "SUGGESTED" then
             state.tab = "RAIDS"
             home.scroll:SetVerticalScroll(0)
         end
@@ -1958,8 +2004,8 @@ local function CreateMain()
 
     -- Both tab states start on the same edge of the journal frame.
     f.bottomTabs = {}
-    local function MakeBottomTab(key, text)
-        local b = MakeJournalButton(f, text, 98, 25, 11, true)
+    local function MakeBottomTab(key, text, width)
+        local b = MakeJournalButton(f, text, width or 98, 25, 11, true)
         b.key = key
         b.bevel = b:CreateTexture(nil, "ARTWORK")
         b.bevel:SetTexture(FLAT)
@@ -1975,10 +2021,11 @@ local function CreateMain()
         end)
         f.bottomTabs[#f.bottomTabs + 1] = b
     end
-    MakeBottomTab("RAIDS", T("Raids"))
+    MakeBottomTab("SUGGESTED", T("Suggested Content"), 172)
     MakeBottomTab("DUNGEONS", T("Dungeons"))
-    MakeBottomTab("WISHLIST", T("Wishlist"))
+    MakeBottomTab("RAIDS", T("Raids"))
     MakeBottomTab("SETS", T("Equipment sets"))
+    MakeBottomTab("WISHLIST", T("Wishlist"))
     MakeBottomTab("ABOUT", T("About the addon"))
 
     -- HOME view
@@ -2010,29 +2057,7 @@ local function CreateMain()
     home.about = about
     about:SetAllPoints(home.root)
     about:Hide()
-    local version = about:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
-    version:SetPoint("TOP", about, "TOP", 0, -96)
-    JournalFont(version, 18, true, true)
-    version:SetText(T("Version %s"):format(GetAddOnMetadata("AdventureGuide", "Version") or ""))
-    local author = about:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
-    author:SetPoint("TOP", version, "BOTTOM", 0, -12)
-    JournalFont(author, 15, true)
-    author:SetText("Ksardo - Tarren Mill")
-    local repository = CreateFrame("EditBox", nil, about, "InputBoxTemplate")
-    repository:SetWidth(325); repository:SetHeight(25)
-    repository:SetPoint("TOP", author, "BOTTOM", 0, -22)
-    repository:SetAutoFocus(false)
-    local url = "https://github.com/KsardoUA/AdventureGuide"
-    repository:SetText(url)
-    repository:SetScript("OnMouseUp", function(self)
-        self:SetFocus()
-        self:HighlightText()
-    end)
-    repository:SetScript("OnTextChanged", function(self)
-        if self:GetText() ~= url then self:SetText(url); self:HighlightText() end
-    end)
-    repository:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
-    repository:SetScript("OnHide", function(self) self:ClearFocus() end)
+    AG.PopulateAbout(about)
 
     home.expDrop = MakeDrop("AdventureGuideExpDrop", home.root, 200)
     home.expDrop:SetPoint("TOPRIGHT", home.root, "TOPRIGHT", 10, 6)
@@ -2049,6 +2074,35 @@ local function CreateMain()
         home.scroll:SetVerticalScroll(0)
         BuildHome()
     end, JournalFont)
+
+    -- Suggested-content navigation is deliberately separate from the existing
+    -- filters and panels. It reuses the same search/wiki destinations.
+    AG.Suggested.CreateUI(home.root, {
+        openInstance = function(instance, mode, boss, panel, item, showMap)
+            if not f:IsShown() then f:Show() end
+            mode = AG.Suggested.InstanceMode(instance, mode)
+            if boss and not showMap then
+                OpenSearchResult({ raid = instance, boss = boss, mode = mode, panel = panel or "OVERVIEW", id = item }, item ~= nil)
+            else
+                AG:SelectRaid(instance)
+                if mode and state.diff ~= mode then
+                    state.diff = mode
+                    BuildBossList()
+                    AG:Update()
+                end
+                if showMap and AG.maps[instance.key] then OpenMap() end
+            end
+        end,
+        openTab = function(tab, expansion, class, spec, tier)
+            state.tab, state.raid, state.boss = tab, nil, nil
+            if expansion then state.expansion = expansion end
+            if tab == "SETS" and class then AG.Sets.SelectForRecommendation(class, spec, tier) end
+            home.scroll:SetVerticalScroll(0)
+            AG:Update()
+        end,
+        requestItem = RequestItem,
+        hideGuide = function() f:Hide() end,
+    }, JournalFont, MakeJournalButton)
 
     -- RAID view: left
     left.frame = CreateFrame("Frame", nil, f)
@@ -2240,7 +2294,10 @@ local function CreateMain()
         end
         if retryTicks > 25 then wipe(pendingItems) end
         if changed then
-            if state.tab == "WISHLIST" then BuildHome() elseif state.tab == "SETS" then AG.Sets.RefreshIcons() else AG:RenderRight() end
+            if state.tab == "WISHLIST" then BuildHome()
+            elseif state.tab == "SETS" then AG.Sets.RefreshIcons()
+            elseif state.tab == "SUGGESTED" then AG.Suggested.MarkDirty()
+            else AG:RenderRight() end
         end
     end)
 
@@ -2256,6 +2313,16 @@ end
 -- Options window (style, scale, opacity, size)
 ------------------------------------------------------------------------
 local opt
+function AG.GetWindowScale()
+    return DB().scale
+end
+
+function AG.SetWindowScale(value, preview)
+    local scale = math.max(0.6, math.min(1.5, math.floor(value * 100 + 0.5) / 100))
+    if not preview then DB().scale = scale end
+    if f then f:SetScale(scale) end
+end
+
 local function MakeSlider(name, y, min, max, step, label, fmt, setv)
     local sl = CreateFrame("Slider", name, opt, "OptionsSliderTemplate")
     sl:SetPoint("TOPLEFT", opt, "TOPLEFT", 22, y)
@@ -2277,6 +2344,11 @@ function AG:SyncOptions()
     opt.sScale:SetValue(d.scale); opt.sAlpha:SetValue(d.alpha)
     opt.syncing = false
     opt.lock:SetChecked(d.locked)
+    if AG.Suggested.IsOpen() then
+        opt:SetHeight(259);opt.suggestionSettings:Show();opt.suggestionRefresh:Show()
+    else
+        opt:SetHeight(238);opt.suggestionSettings:Hide();opt.suggestionRefresh:Hide()
+    end
 end
 
 local function CreateOptions()
@@ -2303,7 +2375,7 @@ local function CreateOptions()
 
     local pct = function(v) return math.floor(v * 100 + 0.5) .. "%" end
     opt.sScale = MakeSlider("AdventureGuideScaleSlider", -62, 0.6, 1.5, 0.05, T("Scale"), pct,
-        function(v) DB().scale = math.floor(v * 100 + 0.5) / 100; if f then f:SetScale(DB().scale) end end)
+        function(v) AG.SetWindowScale(v) end)
     opt.sAlpha = MakeSlider("AdventureGuideAlphaSlider", -102, 0.4, 1, 0.05, T("Opacity"), pct,
         function(v) DB().alpha = math.floor(v * 100 + 0.5) / 100; if f then f:SetAlpha(DB().alpha) end end)
 
@@ -2316,6 +2388,12 @@ local function CreateOptions()
     end)
     opt.lock = lock
 
+    opt.suggestionSettings=SmallButton(opt,AG.Suggested.L("Recommendations","Рекомендации"),144)
+    opt.suggestionSettings:SetPoint("TOPLEFT",opt,"TOPLEFT",18,-169)
+    opt.suggestionSettings:SetScript("OnClick",function()opt:Hide();AG.Suggested.ToggleSettings()end)
+    opt.suggestionRefresh=SmallButton(opt,AG.Suggested.L("Refresh","Обновить"),98)
+    opt.suggestionRefresh:SetPoint("LEFT",opt.suggestionSettings,"RIGHT",6,0)
+    opt.suggestionRefresh:SetScript("OnClick",function()opt:Hide();AG.Suggested.ManualRefresh()end)
     local reset = SmallButton(opt, T("Reset"), 100)
     reset:SetPoint("BOTTOM", opt, "BOTTOM", 0, 22)
     reset:SetScript("OnClick", function()
@@ -2353,7 +2431,13 @@ end)
 function AG:Toggle()
     if AG.InstanceMap:IsOpen() then AG.InstanceMap:Close(); return end
     if not f then CreateMain() end
-    if f:IsShown() then f:Hide() else f:Show(); AG:Update() end
+    if f:IsShown() then
+        f:Hide()
+    else
+        state.tab, state.raid, state.boss = "SUGGESTED", nil, nil
+        f:Show()
+        AG:Update()
+    end
 end
 
 SLASH_ADVENTUREGUIDE1 = "/ag"
